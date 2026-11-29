@@ -35,3 +35,113 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 .training-week:focus-visible{outline:2px solid #f5f0e8;outline-offset:4px}
 .training-month>p{font-size:12px;line-height:1.7;margin:16px 0 0}
 @media(max-width:650px){.training-month{padding:16px}.training-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.training-month-head{align-items:flex-start}.training-week{padding:14px 12px}}
+
+/* Home and progress */
+#main-nav button {
+  min-height: 44px;
+  font: 600 14px Inter, sans-serif;
+}
+.home-summary {
+  margin-bottom: 20px;
+}
+.home-summary p {
+  max-width: 64ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.home-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.home-resource {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.home-resource h3, #progreso-peso .chart-card h3 {
+  margin: 0 0 6px;
+}
+.home-resource p {
+  margin: 0 0 22px;
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: auto;
+}
+.home-actions .primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.resource-repo {
+  color: var(--gold);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.progress-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+.progress-nav .quiet {
+  font: 600 13px Inter, sans-serif;
+}
+.progress-nav .active {
+  background: #2a2318;
+  border-color: var(--gold);
+  color: var(--text);
+}
+.weight-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 16px;
+}
+.weight-fields .date-label {
+  width: 100%;
+}
+.weight-fields input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.weight-actions {
+  display: flex;
+  gap: 8px;
+}
+#weight-status {
+  margin: 12px 0 0;
+  color: var(--gold);
+}
+#weight-status[data-error="true"] {
+  color: #f3a59b;
+}
+@media (max-width: 620px) {
+  #main-nav button {
+    font-size: 13px;
+    padding: 12px 4px;
+  }
+  .home-resources {
+    grid-template-columns: 1fr;
+  }
+  .home-resource {
+    padding: 18px;
+  }
+  .weight-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .weight-fields button {
+    grid-column: 1 / -1;
+  }
+}

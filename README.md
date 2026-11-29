@@ -1,6 +1,6 @@
-# Camilo · StrengthLab
+# Gabriel Gómez Bastidas · StrengthLab
 
-Programa de cuatro días para Camilo, con hasta 60 minutos de pesas y 20 minutos de bicicleta al final de cada sesión.
+Programa de cuatro días para Gabriel Gómez Bastidas, con hasta 60 minutos de pesas y 20 minutos de bicicleta al final de cada sesión.
 
 | Día | Enfoque | Primer básico |
 | --- | --- | --- |
@@ -19,6 +19,6 @@ Desde la raíz, ejecuta `python3 -m http.server 8000` y abre `http://localhost:8
 
 - `routine.js` define los días, ejercicios y bloques de la rutina.
 - «Editar pauta» permite cambiar series, repeticiones, RIR y videos de los ejercicios existentes.
-- El registro de Camilo se guarda en el navegador y conserva la pauta de cada sesión registrada. Desde «Progreso» se puede descargar una copia y desde «Generar reporte», exportar el resumen semanal.
+- El registro de Gabriel Gómez Bastidas se guarda en el navegador y conserva la pauta de cada sesión registrada. En «Progreso» se pueden consultar las cargas del gimnasio, registrar el peso corporal y descargar una copia con ambos historiales. «Reporte» permite exportar el resumen semanal.
 
 Las imágenes se documentan en IMAGES.md y sus condiciones de uso en IMAGE-LICENSE.md.

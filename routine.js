@@ -1,5 +1,16 @@
 'use strict';
 
+const PROFILE = Object.freeze({
+  name: 'Gabriel Gómez Bastidas',
+  id: 'gabriel-gomez-bastidas',
+  legacyId: 'camilo',
+  // GitHub Pages keeps the same origin when the repository path changes.
+  storageKey: 'strengthlab-camilo-v1',
+  acceptsAthlete(id) {
+    return id === this.id || id === this.legacyId;
+  },
+});
+
 const CARDIO_MINUTES = 20;
 
 // Each occurrence gets its own set prescription. Exercise IDs link load history across days.

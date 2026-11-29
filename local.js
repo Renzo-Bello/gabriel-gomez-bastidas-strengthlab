@@ -1,16 +1,19 @@
 'use strict';
 (() => {
- const key='strengthlab-camilo-v1';
- const blank=()=>({version:1,athlete:'camilo',sessions:{},programStart:'',routineRevision:Plan.REVISION});
+ const key=PROFILE.storageKey;
+ const blank=()=>({version:1,athlete:PROFILE.id,sessions:{},bodyWeights:{},programStart:'',routineRevision:Plan.REVISION});
  let initial=blank(),readError=false;
- try {const raw=localStorage.getItem(key);if(raw){initial=JSON.parse(raw);if(initial?.athlete!=='camilo'||initial.version!==1||!initial.sessions||Array.isArray(initial.sessions))throw Error('Formato inválido');}} catch {initial=blank();readError=true;}
+ try {const raw=localStorage.getItem(key);if(raw){initial=JSON.parse(raw);if(!PROFILE.acceptsAthlete(initial?.athlete)||initial.version!==1||!initial.sessions||Array.isArray(initial.sessions))throw Error('Formato inválido');}} catch {initial=blank();readError=true;}
+ initial.athlete=PROFILE.id;
+ try { initial.bodyWeights=validateBodyWeights(initial.bodyWeights); }
+ catch { initial.bodyWeights={};readError=true; }
  const now=new Date(),localToday=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  initial.programStart ||= Object.values(initial.sessions).filter(Plan.hasRecord).map(s=>s.date).sort()[0]||localToday;
  if(initial.routineRevision!==Plan.REVISION){
   if(initial.coachPlan){initial.previousCoachPlan=initial.coachPlan;try{initial.coachPlan=Plan.upgrade(initial.coachPlan);}catch{delete initial.coachPlan;}}
   initial.routineRevision=Plan.REVISION;window.planLoadMessage='Tu pauta de cuatro días ya está disponible. Las sesiones anteriores siguen en Progreso.';
  }
- try{if(initial.coachPlan)Plan.apply(initial.coachPlan);}catch{window.planLoadMessage='No se pudo recuperar la pauta. Puedes volver a importarla.';}
+ try{if(initial.coachPlan)initial.coachPlan=Plan.apply(initial.coachPlan);}catch{window.planLoadMessage='No se pudo recuperar la pauta. Puedes volver a importarla.';}
  Plan.refreshEmptySessions(initial);
  try{localStorage.setItem(key,JSON.stringify(initial));}catch{}
  const planHash=new URLSearchParams(location.hash.slice(1)).get('plan');

@@ -25,9 +25,9 @@ const Plan = (() => {
 
   function validate(input) {
     const available = new Set(slots().map(slot => slot.id));
-    if (!input || input.version !== 1 || input.revision !== REVISION || input.athlete !== 'camilo' ||
+    if (!input || input.version !== 1 || input.revision !== REVISION || !PROFILE.acceptsAthlete(input.athlete) ||
         !Array.isArray(input.exercises) || input.exercises.length !== available.size) {
-      throw Error('Pauta inválida para Camilo.');
+      throw Error(`Pauta inválida para ${PROFILE.name}.`);
     }
 
     const exercises = input.exercises.map(item => {
@@ -40,12 +40,12 @@ const Plan = (() => {
       }
       return { id: item.id, sets: item.sets, reps: item.reps, rir: [...item.rir], video: safeVideo(item.video) };
     });
-    return { version: 1, revision: REVISION, athlete: 'camilo', exercises };
+    return { version: 1, revision: REVISION, athlete: PROFILE.id, exercises };
   }
 
   function current() {
     return {
-      version: 1, revision: REVISION, athlete: 'camilo',
+      version: 1, revision: REVISION, athlete: PROFILE.id,
       exercises: slots().map(({ id, ex }) => ({
         id,
         sets: ex.targetRir.length,
@@ -95,7 +95,7 @@ const Plan = (() => {
 
   function upgrade(input) {
     if (input?.revision === REVISION) return validate(input);
-    if (input?.athlete !== 'camilo' || input.version !== 1 ||
+    if (!PROFILE.acceptsAthlete(input?.athlete) || input.version !== 1 ||
         ![undefined, 1, 2].includes(input.revision) || !Array.isArray(input.exercises)) {
       throw Error('Pauta anterior inválida.');
     }
