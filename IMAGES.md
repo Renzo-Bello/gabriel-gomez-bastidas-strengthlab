@@ -94,3 +94,59 @@ Estas tres imágenes se generaron con ImageGen integrado.
 - `assets/guia-peso-muerto-rumano-mancuernas.jpg` · [NASM](https://www.youtube.com/watch?v=QFbZevA7dps)
 
   > Square exercise guide photograph for StrengthLab. Dark charcoal gym, fictional athletic adult man in graphite clothing, neutral lighting. Full-body side three-quarter view, performing a dumbbell Romanian deadlift at lower position. Both knees softly flexed, hips far back, neutral neck and spine, feet fully planted, one dumbbell in each hand alongside upper shins, arms long. Superimpose restrained bright coral highlights on gluteals and rear thighs (hamstrings) only, following body contours. No barbell, no text or annotations, no logos or watermark.
+
+### Actualización de Pecho y espalda y Brazos
+
+Las seis imágenes nuevas se generaron con ImageGen integrado. Los videos se comprobaron en YouTube. La ficha abre un Short cuando hay una demostración adecuada y un video normal como alternativa.
+
+| Ejercicio | Formato | Canal |
+| --- | --- | --- |
+| `press-banca` | Short | [Bilbo Team Jesus Maria Varela](https://www.youtube.com/shorts/xstC9ON1a9w) |
+| `peck` | Short | [Sohel Fitness Zone](https://www.youtube.com/shorts/kCAHRMkdGHU) |
+| `press-pecho-maquina` | Short | [Adapt Movement Physiology](https://www.youtube.com/shorts/8QkGkAEMMls) |
+| `remo-t` | Short | [Average To Jacked](https://www.youtube.com/shorts/Mlr-Lx-10HQ) |
+| `remo-polea-baja` | Video | [Bodybuilding.com](https://www.youtube.com/watch?v=xQNrFHEMhI4) |
+| `jalon` | Short | [Average To Jacked](https://www.youtube.com/shorts/02Qci1-0Aao) |
+| `remo-unilateral-maquina` | Short | [Optimum Workout](https://www.youtube.com/shorts/aQDXGq-bA5k) |
+| `press-militar-barra` | Short | [Average To Jacked](https://www.youtube.com/shorts/afR3tPH6y_g) |
+| `predicador-unilateral` | Video | [Catalyst Athletics](https://www.youtube.com/watch?v=2o7eZf_aF3A) |
+| `triceps-barra-amplia` | Video | [Joshua David Taubes](https://www.youtube.com/watch?v=iSpkJcw7BO8) |
+| `curl-polea` | Video | [Live Lean TV Daily Exercises](https://www.youtube.com/watch?v=SoWexRDQiA8) |
+| `press-frances-z` | Video | [DrVíctorLópez](https://www.youtube.com/watch?v=_n194KVOxLU) |
+| `rodillas-fondera` | Short | [Dana Hamam](https://www.youtube.com/shorts/3YOazoxQqYs) |
+| `crunch-suelo` | Video | [PureGym](https://www.youtube.com/watch?v=NnVhqMQRvmM) |
+| `sentadilla-libre` | Video | [National Academy of Sports Medicine (NASM)](https://www.youtube.com/watch?v=-bJIpOq-LWk) |
+| `leg-extension` | Video | [Life Fitness / Hammer Strength](https://www.youtube.com/watch?v=i1m7xGSpPbg) |
+| `gemelos-maquina` | Short | [Ryan Jewers](https://www.youtube.com/shorts/JfkckK_3KbE) |
+| `crunch-maquina` | Video | [HUSLA](https://www.youtube.com/watch?v=yH2cFvR0VFI) |
+| `peso-muerto-rumano` | Video | [Torokhtiy Weightlifting Library](https://www.youtube.com/watch?v=7GyrFPXTsMI) |
+| `hip-thrust` | Short | [Bret Contreras Glute Guy](https://www.youtube.com/shorts/-1cAnwFNBLg) |
+| `leg-curl` | Short | [Morgan, M.S., CPT, WFS, FNS](https://www.youtube.com/shorts/0RBoeJ5lN3Y) |
+| `crunch-inverso` | Short | [Jon Bailey](https://www.youtube.com/shorts/T6JlunpFa8g) |
+| `peso-muerto-rumano-mancuernas` | Short | [David Iglesias](https://www.youtube.com/shorts/vnEANU7BqqY) |
+
+#### Prompts de las seis imágenes nuevas
+
+- `assets/guia-remo-t.jpg`
+
+  > Square photorealistic StrengthLab instructional exercise image. Fictional athletic adult man wearing fitted charcoal athletic clothing in a clean dark charcoal gym with soft neutral studio light. Single person in a single technically plausible pose, full body plus important equipment visible and readable at thumbnail size. Add anatomically localized semi-transparent coral-orange highlight directly over the stipulated muscles on the body, similar to a muscle training guide. No text, arrows, labels, brand marks, logos, or watermarks. Athlete performing a plate-loaded CHEST-SUPPORTED T-bar row, full body side-rear three-quarter view. Chest firmly against inclined pad, feet on dedicated platform, two hands on an actual T-bar handle attached to one plate-loaded pivoting lever between forearms; elbows drive back as handle comes toward lower ribs. No cables and no dumbbells. Highlight visible middle back and lats with coral motion-independent anatomical overlay; do not highlight the front torso.
+
+- `assets/guia-remo-unilateral-maquina.jpg`
+
+  > Square photorealistic StrengthLab instructional exercise image. Fictional athletic adult man wearing fitted charcoal athletic clothing in a clean dark charcoal gym with soft neutral studio light. Single person in a single technically plausible pose, full body plus important equipment visible and readable at thumbnail size. Add anatomically localized semi-transparent coral-orange highlight directly over the stipulated muscles on the body, similar to a muscle training guide. No text, arrows, labels, brand marks, logos, or watermarks. Single-arm seated CHEST-SUPPORTED selectorized machine row. Rear three-quarter view shows one working arm with elbow bent, pulling its own independent handle toward its lower ribs while chest remains against the upright pad. Other hand clearly at rest on its thigh, not on another active handle, feet planted. Use visible coral overlay only on the working-side lat and midback, with a smaller spot on posterior shoulder. Show clear lever machine geometry and one side working.
+
+- `assets/guia-press-militar-barra.jpg`
+
+  > Square photorealistic StrengthLab instructional exercise image. Fictional athletic adult man wearing fitted charcoal athletic clothing in a clean dark charcoal gym with soft neutral studio light. Single person in a single technically plausible pose, full body plus important equipment visible and readable at thumbnail size. Add anatomically localized semi-transparent coral-orange highlight directly over the stipulated muscles on the body, similar to a muscle training guide. No text, arrows, labels, brand marks, logos, or watermarks. Strict STANDING barbell overhead press. Front-side full-body view, both feet stable about hip width, knees straight but not locked, ribs stacked, two hands on one horizontal BARBELL with plates, bar rising just above forehead, elbows below the wrists and pointed mostly forward. Highlight front and lateral shoulders in orange, with a hint of triceps if visible. No seated bench, no dumbbells.
+
+- `assets/guia-triceps-barra-amplia.jpg`
+
+  > Square realistic catalog photograph for StrengthLab, straight-on FRONT three-quarter view from the athlete's front left, shoulders and BOTH whole arms fully visible and unobscured. Athletic fictional adult male in charcoal fitted shirt and shorts demonstrates cable triceps pushdown with long straight bar. Athlete stands upright facing a cable tower in front of him with his chest facing diagonally toward the camera; bar is in front of both thighs, both elbows held near his sides, nearly extended. Show exactly two human arms connected naturally to BOTH of their hands, one hand securely gripping each side of the long horizontal straight bar at about shoulder width. Center of the bar has one welded eye loop and one carabiner, CONNECTED to one visible cable slanting upward to the top pulley of the tower. No floating hands, no other people, no bent bar, no rope. Add coral-orange anatomically localized highlights to the visible rear-side parts of the upper arms where triceps lie. Show full body, simple dark charcoal gym, professional lighting, no logos or lettering.
+
+- `assets/guia-press-frances-z.jpg`
+
+  > Square photorealistic StrengthLab instructional exercise image. Fictional athletic adult man wearing fitted charcoal athletic clothing in a clean dark charcoal gym with soft neutral studio light. Single person in a single technically plausible pose, full body plus important equipment visible and readable at thumbnail size. Add anatomically localized semi-transparent coral-orange highlight directly over the stipulated muscles on the body, similar to a muscle training guide. No text, arrows, labels, brand marks, logos, or watermarks. Lying EZ-bar French press (skull crusher) on a horizontal bench, side three-quarter view, feet on floor, one bent EZ bar held by both hands, elbows flexed as the bar lowers just behind the forehead, upper arms pointing upward and slightly angled towards head, wrists neutral. Highlight the back of both upper arms only (triceps), clearly distinguish from barbell bench press. Full athlete and equipment visible, no cable, no dumbbells.
+
+- `assets/guia-rodillas-fondera.jpg`
+
+  > Create a square photorealistic instructional StrengthLab gym photograph. An adult male in a charcoal athletic shirt and shorts performs a captain's chair knee raise. Critical apparatus: this is a vertical knee raise rack, with two elevated padded horizontal FOREARM supports and vertical grips, a padded upright BACK support, and NO horizontal seat, NO bench, NO pad under buttocks. Clearly show a wide empty visible air gap behind and below hips; his entire body is supported exclusively by his forearms, both feet are hanging in the air off the ground. Both knees are bent and pulled up to waist height in front of body; the hips curl a little forward and away from the back pad. Show entire grounded machine frame and both suspended feet and shadow in a side three-quarter view. Semi-transparent coral anatomy overlay on rectus abdominis over shirt, no other muscles highlighted. Clean dark charcoal gym under soft neutral lighting. One athlete, one pose, no text, brands, labels, logos or watermark.

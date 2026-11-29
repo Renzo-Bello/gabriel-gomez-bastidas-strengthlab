@@ -1,6 +1,13 @@
 'use strict';
 
 const SWAP_EXERCISES = [
+  exercise('remo-polea-baja', 'Remo sentado en polea baja', rpeBlock('Básico', 3, '10', 8), {
+    note: 'Usa agarre neutro y rema hacia las costillas bajas sin balancear el torso.',
+  }),
+  exercise('crunch-suelo', 'Crunch abdominal en suelo', rpeBlock('Abdominales', 3, '12–15', 8), {
+    body: true,
+    note: 'Acerca las costillas a la pelvis sin tirar del cuello.',
+  }),
   exercise('peso-muerto-rumano-mancuernas', 'Peso muerto rumano con mancuernas', rpeBlock('Básico', 3, '8', 7), {
     note: 'Registra los kilos de cada mancuerna y mantén las pesas cerca de las piernas.',
   }),
@@ -46,10 +53,18 @@ const SWAP_EXERCISES = [
 ];
 
 const EXERCISE_CATALOG = new Map(
-  [...LEGACY_SPLIT_ROUTINE.flatMap(day => day.exercises), ...TRAINING_DAYS.flatMap(day => day.exercises), ...SWAP_EXERCISES].map(ex => [ex.id, ex]),
+  [...LEGACY_SPLIT_ROUTINE.flatMap(day => day.exercises),
+   ...LEGACY_LEG_RPE_ROUTINE.flatMap(day => day.exercises),
+   ...SWAP_EXERCISES, ...TRAINING_DAYS.flatMap(day => day.exercises)].map(ex => [ex.id, ex]),
 );
 
 const SWAPS_BY_EXERCISE = {
+  'remo-t': ['remo-polea-baja'],
+  'rodillas-fondera': ['crunch-suelo'],
+  'press-pecho-maquina': ['press-inclinado-mancuernas', 'press-plano-mancuernas'],
+  'remo-unilateral-maquina': ['remo-pecho-apoyado'],
+  'triceps-barra-amplia': ['triceps-cuerda'],
+  'press-frances-z': ['triceps-polea-sobre-cabeza'],
   'crunch-maquina': ['crunch-suelo'],
   'peso-muerto-rumano': ['peso-muerto-rumano-mancuernas'],
   'sentadilla-pendular': ['sentadilla-libre', 'prensa-piernas'],
@@ -75,7 +90,9 @@ const SWAPS_BY_EXERCISE = {
 };
 
 function swappedExercise(original, replacementId, revision) {
-  const replacement = EXERCISE_CATALOG.get(replacementId);
+  const legacyDays = revision === 4 ? LEGACY_SPLIT_ROUTINE : revision === 5 ? LEGACY_LEG_RPE_ROUTINE : null;
+  const legacyReplacement = legacyDays?.flatMap(day => day.exercises).find(ex => ex.id === replacementId);
+  const replacement = legacyReplacement || EXERCISE_CATALOG.get(replacementId);
   if (!replacement) return original;
   const setCount = original.blocks.reduce((count, block) => count + block.sets, 0);
   const [originalBlock] = original.blocks;
@@ -88,7 +105,7 @@ function swappedExercise(original, replacementId, revision) {
 
   // Revision 4 swaps used the templates from that version of the routine.
   if (revision === 4) {
-    const template = LEGACY_SPLIT_ROUTINE.flatMap(day => day.exercises).find(ex => ex.id === replacementId);
+    const template = legacyReplacement;
     if (template) {
       const legacyBlock = template.blocks[0];
       const keepsTopSet = originalBlock.type === 'Top set' && legacyBlock.type === 'Top set';
@@ -116,7 +133,7 @@ function allowedExerciseSwaps(originalId) {
 function validateExerciseSwaps(session, basePlan) {
   const swaps = session.exerciseSwaps;
   if (swaps === undefined) return;
-  if (![4, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
+  if (![4, 5, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
     throw Error('Intercambios de ejercicios inválidos.');
   }
 

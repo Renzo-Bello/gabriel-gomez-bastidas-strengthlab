@@ -1,5 +1,11 @@
 'use strict';
 const MUSCLES={
+ 'remo-t':[['back','biceps'],'Espalda media · dorsal ancho · bíceps'],
+ 'remo-unilateral-maquina':[['back','biceps'],'Dorsal ancho · espalda media · bíceps'],
+ 'press-militar-barra':[['shoulders','triceps'],'Deltoides · tríceps'],
+ 'triceps-barra-amplia':[['triceps'],'Tríceps'],
+ 'press-frances-z':[['triceps'],'Tríceps'],
+ 'rodillas-fondera':[['abs'],'Recto abdominal · flexores de cadera'],
  'crunch-maquina':[['abs'],'Recto abdominal'],
  'peso-muerto-rumano':[['hamstrings','glutes'],'Isquiotibiales · glúteo mayor'],
  'peso-muerto-rumano-mancuernas':[['hamstrings','glutes'],'Isquiotibiales · glúteo mayor'],

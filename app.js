@@ -7,7 +7,7 @@ const fmt=n=>Number(n).toLocaleString('es-CL',{maximumFractionDigits:2});
 const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 function setsFor(ex){return ex.blocks.flatMap(b=>Array.from({length:b.sets},()=>({type:b.type,reps:b.reps})));}
 function sessionKey(s){
- const suffix=[3,4,Plan.REVISION].includes(s.routineRevision)?'_v'+s.routineRevision:'';
+ const suffix=[3,4,5,Plan.REVISION].includes(s.routineRevision)?'_v'+s.routineRevision:'';
  return s.date+'_'+s.day+suffix;
 }
 function session(){
@@ -36,6 +36,7 @@ function dayPlan(){return routineFor(session());}
 function exerciseImage(ex){return EXERCISE_MEDIA[ex.id]?.image||ex.image||'';}
 function exerciseVideo(ex){return Plan.safeVideo(ex.video)||EXERCISE_MEDIA[ex.id]?.video||'';}
 function videoLabel(video){
+ if(/^https:\/\/(?:www\.)?youtube\.com\/shorts\//.test(video))return 'Ver Short ↗';
  return /^https:\/\/(?:www\.)?youtube\.com\/|^https:\/\/youtu\.be\//.test(video)?'Ver en YouTube ↗':'Ver video referencial ↗';
 }
 let toastTimer;
