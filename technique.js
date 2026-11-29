@@ -1,6 +1,14 @@
 'use strict';
 
 const EXERCISE_TECHNIQUE = {
+  'press-militar-maquina': [
+    'Apoya la espalda y ajusta el asiento para empezar con las manillas cerca de los hombros.',
+    'Empuja hacia arriba con las muñecas alineadas con los codos. Baja con control.',
+  ],
+  'vuelos-laterales': [
+    'Mantén una ligera flexión de codos y eleva los brazos a los lados sin impulso.',
+    'Llega aproximadamente a la altura de los hombros y baja las mancuernas con control.',
+  ],
   'press-banca': [
     'Apoya bien los pies y mantén los omóplatos estables contra el banco.',
     'Baja la barra con control hacia el pecho. Usa soportes de seguridad o un compañero si entrenas con cargas exigentes.',

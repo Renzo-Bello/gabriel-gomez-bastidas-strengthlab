@@ -7,7 +7,7 @@ Programa de cuatro días para Gabriel Gómez Bastidas, con hasta 60 minutos de p
 | 1 · Pierna Anterior | Cuádriceps, aductores, gemelos y abdominales | Sentadilla libre · 4 × 6 a RPE 7 · tempo 3-0-0 |
 | 2 · Pecho y espalda | Tres ejercicios de pecho y tres de espalda | Press banca con serie Bilbo |
 | 3 · Pierna Posterior | Isquiotibiales, glúteos, abductores y abdominales | Peso muerto rumano · 3 × 8 a RPE 10 |
-| 4 · Brazos | Hombros, bíceps, tríceps y abdominales | Press militar con barra |
+| 4 · Brazos | Hombros, bíceps, tríceps y abdominales | Press militar en máquina, seguido de vuelos laterales |
 
 Pecho y espalda abre con una serie Bilbo a RPE 8 en press banca y dos back off de 8–12 repeticiones a RPE 7. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
 

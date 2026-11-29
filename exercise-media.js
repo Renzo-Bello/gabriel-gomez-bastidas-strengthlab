@@ -29,6 +29,7 @@ const exerciseVideoPaths = {
   'press-frances-z': 'watch?v=_n194KVOxLU',
   'press-inclinado-mancuernas': 'watch?v=IP4oeKh1Sd4',
   'press-militar-barra': 'shorts/afR3tPH6y_g',
+  'press-militar-maquina': 'shorts/HkIiSCQSb4k',
   'press-pecho-maquina': 'shorts/8QkGkAEMMls',
   'press-plano-mancuernas': 'watch?v=Y_7aHqXeCfQ',
   'remo-al-pecho': 'watch?v=ELwKZR6-qXE',
@@ -43,6 +44,7 @@ const exerciseVideoPaths = {
   'triceps-cuerda': 'watch?v=ZzNuKaKwCJA',
   'triceps-polea': 'watch?v=hkDgozYBKpw',
   'triceps-polea-sobre-cabeza': 'watch?v=NJScewjG7AI',
+  'vuelos-laterales': 'watch?v=TM6se0vr1VA',
 };
 
 const EXERCISE_MEDIA = Object.freeze(Object.fromEntries(

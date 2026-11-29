@@ -1,6 +1,12 @@
 'use strict';
 
 const SWAP_EXERCISES = [
+  exercise('press-militar-maquina', 'Press militar en máquina', rpeBlock('Básico', 3, '8', 10), {
+    note: 'Ajusta el asiento para partir con las manillas cerca de los hombros. Mantén los pies firmes y la espalda apoyada al empujar.',
+  }),
+  exercise('vuelos-laterales', 'Vuelos laterales con mancuernas', rpeBlock('Accesorio', 2, '12–15', 10), {
+    note: 'Eleva los brazos hasta la altura de los hombros con los codos levemente flexionados. Baja con control y registra los kg por mancuerna.',
+  }),
   exercise('remo-polea-baja', 'Remo sentado en polea baja', rpeBlock('Básico', 3, '10', 8), {
     note: 'Usa agarre neutro y rema hacia las costillas bajas sin balancear el torso.',
   }),

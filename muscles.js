@@ -1,5 +1,7 @@
 'use strict';
 const MUSCLES={
+ 'press-militar-maquina':[['shoulders','triceps'],'Deltoides anterior y lateral · tríceps'],
+ 'vuelos-laterales':[['shoulders'],'Deltoides lateral'],
  'remo-t':[['back','biceps'],'Espalda media · dorsal ancho · bíceps'],
  'remo-unilateral-maquina':[['back','biceps'],'Dorsal ancho · espalda media · bíceps'],
  'press-militar-barra':[['shoulders','triceps'],'Deltoides · tríceps'],
