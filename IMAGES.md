@@ -1,6 +1,6 @@
-# Imágenes generadas con IA
+# Referencias de ejercicios
 
-Las 18 referencias activas se crearon con la herramienta integrada image_gen, sin CLI. Muestran un adulto ficticio.
+Las referencias originales con prefijo ai- se crearon con la herramienta integrada image_gen, sin CLI. Muestran un adulto ficticio.
 
 ## Especificación de prompts
 
@@ -28,3 +28,29 @@ Estilo compartido: fotografía realista para tarjetas StrengthLab, gimnasio oscu
 | assets/ai-fondos-maquina.jpg | Seated triceps dip press machine: seated with upright back against backrest, feet on floor, hands gripping TWO side handles next to hips and pressing them downward, elbows tucked. This is a selectorized seated dip machine, not parallel bars, not chest press. Full body and plausible machine visible. |
 
 Leg curl utiliza la variante tumbada seleccionada tras revisión. Las fotos anteriores sin prefijo ai- conservan su atribución a free-exercise-db (Unlicense), véase IMAGE-LICENSE.md.
+
+## Referencias añadidas a la rutina de Gabriel
+
+Las fichas muestran una miniatura y permiten ampliar la foto. Las nuevas referencias cubren estas variantes.
+
+| Archivo | Fuente |
+| --- | --- |
+| `assets/ref-sentadilla-pendular.webp` | Biblioteca de StrengthLab · Sentadilla pendular |
+| `assets/ref-hip-thrust.webp` | Biblioteca de StrengthLab · Hip thrust con barra |
+| `assets/ref-press-banca.webp` | Biblioteca de StrengthLab · Press banca |
+| `assets/ref-press-inclinado-mancuernas.webp` | Biblioteca de StrengthLab · Press inclinado con mancuernas |
+| `assets/ref-sentadilla-libre.webp` | Biblioteca de StrengthLab · Sentadilla con barra |
+| `assets/ref-gemelos-maquina.jpg` | [Free Exercise DB · Standing Calf Raises](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Standing_Calf_Raises/1.jpg) |
+| `assets/ref-abduccion-cadera.jpg` | [Free Exercise DB · Thigh Abductor](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Thigh_Abductor/1.jpg) |
+| `assets/ref-crunch-inverso.jpg` | [Free Exercise DB · Reverse Crunch](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Reverse_Crunch/1.jpg) |
+| `assets/ref-crunch-suelo.jpg` | [Free Exercise DB · Crunches](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Crunches/1.jpg) |
+| `assets/ref-remo-polea-baja.jpg` | [Free Exercise DB · Seated Cable Rows](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Seated_Cable_Rows/1.jpg) |
+| `assets/ref-curl-polea.jpg` | [Free Exercise DB · Standing Biceps Cable Curl](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Standing_Biceps_Cable_Curl/1.jpg) |
+| `assets/ref-triceps-polea-sobre-cabeza.jpg` | [Free Exercise DB · Cable Rope Overhead Triceps Extension](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Cable_Rope_Overhead_Triceps_Extension/1.jpg) |
+| `assets/ref-remo-al-pecho.jpg` | Nueva imagen generada con ImageGen integrado |
+
+Para la extensión de tríceps en polea se reutilizó `assets/ai-extension-triceps.jpg`. Free Exercise DB se distribuye bajo [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md).
+
+### Prompt de la referencia de remo al pecho
+
+> Use case: scientific-educational. Asset type: square exercise reference photo in the StrengthLab web app. Create a photorealistic three-quarter side-view fitness photograph of an adult male athlete, grey T-shirt and dark shorts, demonstrating a distinct seated wide-grip high cable row to the UPPER CHEST. The athlete sits upright on a narrow padded bench and faces a cable tower, with both feet braced on footplates, knees slightly bent, shoulder blades drawn back. A single steel cable leaves a pulley at the same height as his upper chest and runs horizontally to the center carabiner of the straight wide handle. Show the pulled-in end position: bar a few centimeters in front of his sternum ABOVE the lower pectorals, wrists straight, both hands in a wide pronated grip, elbows spread to either side around shoulder height and bent about 90 degrees. The bar and hands must be clearly in front of his chest, never at the belly or above the face. Show his full body, the pulley and handle, with enough surrounding margin for a thumbnail. Realistic dark neutral gym and soft clear lighting. A single plausible cable path, only one handle, no text, no logo, no watermark, no anatomical overlays.
