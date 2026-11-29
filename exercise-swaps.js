@@ -90,7 +90,7 @@ const SWAPS_BY_EXERCISE = {
 };
 
 function swappedExercise(original, replacementId, revision) {
-  const legacyDays = revision === 4 ? LEGACY_SPLIT_ROUTINE : revision === 5 ? LEGACY_LEG_RPE_ROUTINE : null;
+  const legacyDays = revision === 6 ? LEGACY_TORSO_ROUTINE : revision === 5 ? LEGACY_LEG_RPE_ROUTINE : revision === 4 ? LEGACY_SPLIT_ROUTINE : null;
   const legacyReplacement = legacyDays?.flatMap(day => day.exercises).find(ex => ex.id === replacementId);
   const replacement = legacyReplacement || EXERCISE_CATALOG.get(replacementId);
   if (!replacement) return original;
@@ -122,7 +122,9 @@ function swappedExercise(original, replacementId, revision) {
     intensity: original.intensity,
     tempo: keepsDose ? original.tempo : undefined,
     blocks: keepsDose ? original.blocks : [{...replacementBlock, type, sets: setCount}],
-    targetRir: keepsDose ? original.targetRir : Array(setCount).fill(replacement.targetRir[0]),
+    targetRir: revision === Plan.REVISION && !RPE_EXCEPTIONS.has(replacementId)
+      ? Array(setCount).fill('0')
+      : keepsDose ? original.targetRir : Array(setCount).fill(replacement.targetRir[0]),
   };
 }
 
@@ -133,7 +135,7 @@ function allowedExerciseSwaps(originalId) {
 function validateExerciseSwaps(session, basePlan) {
   const swaps = session.exerciseSwaps;
   if (swaps === undefined) return;
-  if (![4, 5, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
+  if (![4, 5, 6, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
     throw Error('Intercambios de ejercicios inválidos.');
   }
 

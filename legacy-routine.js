@@ -204,3 +204,55 @@ const LEGACY_LEG_RPE_ROUTINE = [
     ],
   },
 ];
+
+// Revision 6 before the RPE 10 prescription.
+const LEGACY_TORSO_ROUTINE = [
+  {
+    name: "Pierna Anterior",
+    subtitle: "Cuádriceps, gemelos y abdominales",
+    cardioMinutes: 20,
+    exercises: [
+      {"id":"sentadilla-libre","name":"Sentadilla libre con barra","image":"assets/guia-sentadilla-libre.jpg","note":"Baja en 3 segundos, cambia de dirección sin pausa y sube con intención rápida y control. Haz las series de aproximación antes de las 4 de trabajo.","body":false,"video":"https://www.youtube.com/watch?v=-bJIpOq-LWk","intensity":"RPE","tempo":"3-0-0","blocks":[{"type":"Básico","sets":4,"reps":"6"}],"targetRir":["3","3","3","3"]},
+      {"id":"leg-extension","name":"Extensión de cuádriceps","image":"assets/guia-leg-extension.jpg","note":"Controla la bajada. La última repetición debe salir completa y con buena técnica.","body":false,"video":"https://www.youtube.com/watch?v=i1m7xGSpPbg","intensity":"RPE","blocks":[{"type":"Accesorio","sets":4,"reps":"10"}],"targetRir":["0","0","0","0"]},
+      {"id":"gemelos-maquina","name":"Elevación de gemelos en máquina","image":"assets/guia-gemelos-maquina.jpg","note":"Pausa un instante abajo y sube sin rebote.","body":false,"video":"https://www.youtube.com/shorts/JfkckK_3KbE","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"crunch-maquina","name":"Crunch abdominal en máquina","image":"assets/guia-crunch-maquina.jpg","note":"Acerca las costillas a la pelvis y vuelve con control. Conserva el recorrido en la última repetición.","body":false,"video":"https://www.youtube.com/watch?v=yH2cFvR0VFI","intensity":"RPE","blocks":[{"type":"Abdominales","sets":3,"reps":"10"}],"targetRir":["0","0","0"]}
+    ],
+  },
+  {
+    name: "Pecho y espalda",
+    subtitle: "Tres ejercicios de pecho y tres de espalda",
+    cardioMinutes: 20,
+    exercises: [
+      {"id":"press-banca","name":"Press banca con barra","image":"assets/guia-press-banca.jpg","note":"Después de calentar, haz la serie Bilbo con alrededor del 50 % de tu 1RM estimado. Baja con control y sube con intención rápida. Termina a RPE 8. Para los back off, elige una carga que permita 8–12 repeticiones controladas a RPE 7.","body":false,"video":"https://www.youtube.com/shorts/xstC9ON1a9w","intensity":"RPE","blocks":[{"type":"Serie Bilbo","sets":1,"reps":"15–50"},{"type":"Back off","sets":2,"reps":"8–12"}],"targetRir":["2","3","3"]},
+      {"id":"peck","name":"Pec deck","image":"assets/guia-peck.jpg","note":"Mantén la espalda apoyada en el respaldo y acerca los brazos con control.","body":false,"video":"https://www.youtube.com/shorts/kCAHRMkdGHU","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"12"}],"targetRir":["2","2","2"]},
+      {"id":"press-pecho-maquina","name":"Press de pecho en máquina","image":"assets/guia-press-pecho-maquina.jpg","note":"Ajusta el asiento para que las manillas queden a la altura del pecho.","body":false,"video":"https://www.youtube.com/shorts/8QkGkAEMMls","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"remo-t","name":"Remo T con pecho apoyado","image":"assets/guia-remo-t.jpg","note":"Mantén el pecho contra el apoyo y lleva los codos hacia atrás.","body":false,"video":"https://www.youtube.com/shorts/Mlr-Lx-10HQ","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"jalon","name":"Jalón al pecho con agarre amplio","image":"assets/guia-jalon.jpg","note":"Baja la barra hacia la parte alta del pecho con el torso estable.","body":false,"video":"https://www.youtube.com/shorts/02Qci1-0Aao","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"remo-unilateral-maquina","name":"Remo unilateral en máquina","image":"assets/guia-remo-unilateral-maquina.jpg","note":"Completa las repeticiones por lado y registra la carga de cada brazo. Evita girar el torso.","body":false,"video":"https://www.youtube.com/shorts/aQDXGq-bA5k","intensity":"RPE","blocks":[{"type":"Accesorio","sets":2,"reps":"12"}],"targetRir":["2","2"]}
+    ],
+  },
+  {
+    name: "Pierna Posterior",
+    subtitle: "Isquiotibiales, glúteos y abdominales",
+    cardioMinutes: 20,
+    exercises: [
+      {"id":"peso-muerto-rumano","name":"Peso muerto rumano con barra","image":"assets/guia-peso-muerto-rumano.jpg","note":"Lleva la cadera hacia atrás con las rodillas levemente flexionadas. Mantén la barra cerca del cuerpo y detén la bajada donde aún puedas mantener la espalda neutra.","body":false,"video":"https://www.youtube.com/watch?v=7GyrFPXTsMI","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"8"}],"targetRir":["3","3","3"]},
+      {"id":"hip-thrust","name":"Hip thrust","image":"assets/guia-hip-thrust.jpg","note":"Haz una pausa breve arriba con la pelvis estable.","body":false,"video":"https://www.youtube.com/shorts/-1cAnwFNBLg","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"leg-curl","name":"Curl femoral","image":"assets/guia-leg-curl.jpg","note":"Alinea la rodilla con el eje del equipo y controla el regreso.","body":false,"video":"https://www.youtube.com/shorts/0RBoeJ5lN3Y","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"crunch-inverso","name":"Crunch inverso","image":"assets/guia-crunch-inverso.jpg","note":"Eleva la pelvis sin balancear las piernas.","body":true,"video":"https://www.youtube.com/shorts/T6JlunpFa8g","intensity":"RPE","blocks":[{"type":"Abdominales","sets":2,"reps":"10–15"}],"targetRir":["2","2"]}
+    ],
+  },
+  {
+    name: "Brazos",
+    subtitle: "Hombros, bíceps, tríceps y abdominales",
+    cardioMinutes: 20,
+    exercises: [
+      {"id":"press-militar-barra","name":"Press militar con barra","image":"assets/guia-press-militar-barra.jpg","note":"De pie, mantén el abdomen firme y evita arquear la zona lumbar.","body":false,"video":"https://www.youtube.com/shorts/afR3tPH6y_g","intensity":"RPE","blocks":[{"type":"Básico","sets":3,"reps":"8"}],"targetRir":["3","3","3"]},
+      {"id":"predicador-unilateral","name":"Curl de bíceps predicador unilateral con mancuerna","image":"assets/guia-predicador-unilateral.jpg","note":"Haz las repeticiones por brazo. Mantén el brazo apoyado en el banco y registra los kg de la mancuerna.","body":false,"video":"https://www.youtube.com/watch?v=2o7eZf_aF3A","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"10"}],"targetRir":["2","2","2"]},
+      {"id":"triceps-barra-amplia","name":"Extensión de tríceps en polea con barra amplia","image":"assets/guia-triceps-barra-amplia.jpg","note":"Usa una barra recta larga y un agarre cómodo, alrededor del ancho de los hombros. Mantén los codos estables.","body":false,"video":"https://www.youtube.com/watch?v=iSpkJcw7BO8","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"12"}],"targetRir":["2","2","2"]},
+      {"id":"curl-polea","name":"Curl de bíceps en polea","image":"assets/guia-curl-polea.jpg","note":"Mantén los codos cerca del torso y controla la bajada.","body":false,"video":"https://www.youtube.com/watch?v=SoWexRDQiA8","intensity":"RPE","blocks":[{"type":"Accesorio","sets":3,"reps":"12"}],"targetRir":["2","2","2"]},
+      {"id":"press-frances-z","name":"Press francés tumbado con barra Z","image":"assets/guia-press-frances-z.jpg","note":"Acostado en un banco plano, flexiona los codos para bajar la barra con control y extiéndelos para subir.","body":false,"video":"https://www.youtube.com/watch?v=_n194KVOxLU","intensity":"RPE","blocks":[{"type":"Accesorio","sets":2,"reps":"10"}],"targetRir":["2","2"]},
+      {"id":"rodillas-fondera","name":"Elevación de rodillas en fondera","image":"assets/guia-rodillas-fondera.jpg","note":"Apoya los antebrazos y eleva las rodillas sin balancearte. Acerca la pelvis a las costillas al final.","body":true,"video":"https://www.youtube.com/shorts/3YOazoxQqYs","intensity":"RPE","blocks":[{"type":"Abdominales","sets":3,"reps":"10–15"}],"targetRir":["2","2","2"]}
+    ],
+  },
+];

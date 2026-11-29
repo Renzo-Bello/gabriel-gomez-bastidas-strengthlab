@@ -1,7 +1,7 @@
 'use strict';
 
 const Plan = (() => {
-  const REVISION = 6;
+  const REVISION = 7;
   const RIR = ['', '5+', '5', '4', '3', '2', '1', '0', 'F'];
   const BLOCK_TYPES = ['Main', 'Básico', 'Top set', 'Serie Bilbo', 'Back off', 'Accesorio', 'Abdominales'];
 
@@ -92,6 +92,7 @@ const Plan = (() => {
   const forDay = day => structuredClone(ROUTINE[day]);
   function routineForRevision(revision) {
     if (revision === REVISION) return ROUTINE;
+    if (revision === 6) return LEGACY_TORSO_ROUTINE;
     if (revision === 5) return LEGACY_LEG_RPE_ROUTINE;
     if (revision === 4) return LEGACY_SPLIT_ROUTINE;
     if (revision === 3) return PREVIOUS_ROUTINE;
@@ -109,7 +110,7 @@ const Plan = (() => {
   function upgrade(input) {
     if (input?.revision === REVISION) return validate(input);
     if (!PROFILE.acceptsAthlete(input?.athlete) || input.version !== 1 ||
-        ![undefined, 1, 2, 3, 4, 5].includes(input.revision) || !Array.isArray(input.exercises)) {
+        ![undefined, 1, 2, 3, 4, 5, 6].includes(input.revision) || !Array.isArray(input.exercises)) {
       throw Error('Pauta anterior inválida.');
     }
 
@@ -127,14 +128,18 @@ const Plan = (() => {
     const next = current();
     for (const item of next.exercises) {
       const prior = priorSlots.get(item.id);
-      // Keep coach adjustments for leg slots that stayed in the same day.
-      if (input.revision === 5 && /^[02]:/.test(item.id) && validDose(prior)) {
+      const exerciseId = item.id.split(':')[1];
+      const sameSlot = input.revision === 6 || (input.revision === 5 && /^[02]:/.test(item.id));
+      // Keep series and repetitions when only the prescribed effort changed.
+      if (sameSlot && validDose(prior)) {
         const defaultRir = item.rir[0];
         item.sets = prior.sets;
         item.reps = prior.reps;
-        item.rir = prior.rir.map(value => value || defaultRir);
+        item.rir = RPE_EXCEPTIONS.has(exerciseId)
+          ? prior.rir.map(value => value || defaultRir)
+          : Array(prior.sets).fill('0');
       }
-      const video = customVideos.get(item.id.split(':')[1]);
+      const video = customVideos.get(exerciseId);
       if (video) item.video = video;
     }
     return validate(next);
@@ -150,7 +155,7 @@ const Plan = (() => {
     if (text.length > 140000) throw Error('Enlace demasiado largo.');
     const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
     const input = JSON.parse(new TextDecoder().decode(bytes));
-    return [3, 4, 5].includes(input?.revision) ? upgrade(input) : validate(input);
+    return [3, 4, 5, 6].includes(input?.revision) ? upgrade(input) : validate(input);
   }
 
   return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, validate, current, apply, upgrade,
