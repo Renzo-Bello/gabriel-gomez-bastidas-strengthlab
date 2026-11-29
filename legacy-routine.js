@@ -308,3 +308,26 @@ const LEGACY_RPE10_ROUTINE = [
     ],
   },
 ];
+
+// Revision 8 added one machine exercise to each revision 7 leg day.
+const LEGACY_HIP_ROUTINE = LEGACY_RPE10_ROUTINE.map((day, index) => {
+  if (index === 0) return {
+    ...day,
+    subtitle: "Cuádriceps, aductores, gemelos y abdominales",
+    exercises: [
+      ...day.exercises.slice(0, 3),
+      {"id":"aductores","name":"Aducción de cadera en máquina","image":"assets/guia-aductores.jpg","note":"Junta las piernas con control y mantén la espalda apoyada.","body":false,"video":"https://www.youtube.com/watch?v=CjAVezAggkI","intensity":"RPE","blocks":[{"type":"Accesorio","sets":2,"reps":"12–20"}],"targetRir":["0","0"]},
+      ...day.exercises.slice(3),
+    ],
+  };
+  if (index === 2) return {
+    ...day,
+    subtitle: "Isquiotibiales, glúteos y abdominales",
+    exercises: [
+      ...day.exercises.slice(0, 3),
+      {"id":"abduccion-cadera","name":"Abducción de cadera en máquina","image":"assets/guia-abduccion-cadera.jpg","note":"Separa las rodillas con control y mantén la pelvis estable.","body":false,"video":"https://www.youtube.com/watch?v=swIORfJT2k4","intensity":"RPE","blocks":[{"type":"Accesorio","sets":2,"reps":"12–20"}],"targetRir":["0","0"]},
+      ...day.exercises.slice(3),
+    ],
+  };
+  return day;
+});

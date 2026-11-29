@@ -23,4 +23,6 @@ Desde la raíz, ejecuta `python3 -m http.server 8000` y abre `http://localhost:8
 
 Cada ficha incluye una imagen con los músculos principales resaltados y un video de referencia. En «Intercambiar ejercicio» se puede elegir otra variante para esa sesión antes de registrar series. Los archivos y videos se documentan en IMAGES.md.
 
-Toca el RPE pautado en cualquiera de los cuatro días para consultar la escala. La sentadilla libre se pauta a RPE 7 y el press banca a RPE 8 en la serie Bilbo y RPE 7 en los back off. Los demás ejercicios de la pauta activa van a RPE 10. En la sentadilla, el tempo 3-0-0 indica tres segundos de bajada, sin pausa y una subida con intención rápida y control. [Escala RPE basada en repeticiones en reserva](https://doi.org/10.1519/JSC.0000000000001049)
+Toca el RPE pautado en cualquiera de los cuatro días para consultar la escala. La sentadilla libre se pauta a RPE 7 y el press banca a RPE 8 en la serie Bilbo y RPE 7 en los back off. Los demás ejercicios de la pauta activa van a RPE 10. La columna de repeticiones de la sentadilla muestra el tempo 3-0-0, que indica tres segundos de bajada, sin pausa y una subida con intención rápida y control. [Escala RPE basada en repeticiones en reserva](https://doi.org/10.1519/JSC.0000000000001049)
+
+En Pierna Anterior, la aducción en máquina va antes de los gemelos y se pauta en 3 × 10 a RPE 10.

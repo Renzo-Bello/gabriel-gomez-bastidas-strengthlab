@@ -90,7 +90,7 @@ const SWAPS_BY_EXERCISE = {
 };
 
 function swappedExercise(original, replacementId, revision) {
-  const legacyDays = [4, 5, 6, 7].includes(revision) ? Plan.routineForRevision(revision) : null;
+  const legacyDays = [4, 5, 6, 7, 8].includes(revision) ? Plan.routineForRevision(revision) : null;
   const legacyReplacement = legacyDays?.flatMap(day => day.exercises).find(ex => ex.id === replacementId);
   const replacement = legacyReplacement || EXERCISE_CATALOG.get(replacementId);
   if (!replacement) return original;
@@ -135,7 +135,7 @@ function allowedExerciseSwaps(originalId) {
 function validateExerciseSwaps(session, basePlan) {
   const swaps = session.exerciseSwaps;
   if (swaps === undefined) return;
-  if (![4, 5, 6, 7, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
+  if (![4, 5, 6, 7, 8, Plan.REVISION].includes(session.routineRevision) || !swaps || typeof swaps !== 'object' || Array.isArray(swaps)) {
     throw Error('Intercambios de ejercicios inválidos.');
   }
 

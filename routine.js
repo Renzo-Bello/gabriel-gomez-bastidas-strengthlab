@@ -52,11 +52,11 @@ const TRAINING_DAYS = [
       exercise('leg-extension', 'Extensión de cuádriceps', rpeBlock('Accesorio', 4, '10', 10), {
         note: 'Controla la bajada. La última repetición debe salir completa y con buena técnica.',
       }),
+      exercise('aductores', 'Aducción de cadera en máquina', rpeBlock('Accesorio', 3, '10', 10), {
+        note: 'Junta las piernas con control y mantén la espalda apoyada.',
+      }),
       exercise('gemelos-maquina', 'Elevación de gemelos en máquina', rpeBlock('Accesorio', 3, '10', 10), {
         note: 'Pausa un instante abajo y sube sin rebote.',
-      }),
-      exercise('aductores', 'Aducción de cadera en máquina', rpeBlock('Accesorio', 2, '12–20', 10), {
-        note: 'Junta las piernas con control y mantén la espalda apoyada.',
       }),
       exercise('crunch-maquina', 'Crunch abdominal en máquina', rpeBlock('Abdominales', 3, '10', 10), {
         note: 'Acerca las costillas a la pelvis y vuelve con control. Conserva el recorrido en la última repetición.',
