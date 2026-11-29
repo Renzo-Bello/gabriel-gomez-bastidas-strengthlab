@@ -1,9 +1,9 @@
 'use strict';
 
 const Plan = (() => {
-  const REVISION = 3;
+  const REVISION = 4;
   const RIR = ['', '5+', '5', '4', '3', '2', '1', '0', 'F'];
-  const BLOCK_TYPES = ['Main', 'Básico', 'Top set', 'Back off', 'Accesorio', 'Abdominales'];
+  const BLOCK_TYPES = ['Main', 'Básico', 'Top set', 'Serie Bilbo', 'Back off', 'Accesorio', 'Abdominales'];
 
   const key = (day, id) => day + ':' + id;
   const slots = () => ROUTINE.flatMap((day, index) => day.exercises.map((ex, i) => ({
@@ -23,6 +23,12 @@ const Plan = (() => {
     }
   }
 
+  function validDose(item) {
+    return item && Number.isInteger(item.sets) && item.sets >= 1 && item.sets <= 8 &&
+      typeof item.reps === 'string' && item.reps.length <= 60 &&
+      Array.isArray(item.rir) && item.rir.length === item.sets && item.rir.every(rir => RIR.includes(rir));
+  }
+
   function validate(input) {
     const available = new Set(slots().map(slot => slot.id));
     if (!input || input.version !== 1 || input.revision !== REVISION || !PROFILE.acceptsAthlete(input.athlete) ||
@@ -31,10 +37,7 @@ const Plan = (() => {
     }
 
     const exercises = input.exercises.map(item => {
-      if (!available.delete(item?.id) ||
-          !Number.isInteger(item.sets) || item.sets < 1 || item.sets > 8 ||
-          typeof item.reps !== 'string' || item.reps.length > 60 ||
-          !Array.isArray(item.rir) || item.rir.length !== item.sets || item.rir.some(rir => !RIR.includes(rir)) ||
+      if (!available.delete(item?.id) || !validDose(item) ||
           typeof item.video !== 'string' || (item.video && !safeVideo(item.video))) {
         throw Error('Revisa los valores RIR y las direcciones de los videos.');
       }
@@ -62,7 +65,7 @@ const Plan = (() => {
     for (const { id, ex, base } of slots()) {
       const item = byId.get(id);
       const [first, backOff] = base.blocks;
-      // A pair of rep ranges edits the top set and back off independently.
+      // A pair of rep ranges edits the first set and back off independently.
       // One range applies to both blocks.
       const ranges = backOff ? item.reps.split(/\s*\/\s*/, 2) : [item.reps];
       const firstReps = ranges[0] || 'Por pautar';
@@ -84,6 +87,11 @@ const Plan = (() => {
   }
 
   const forDay = day => structuredClone(ROUTINE[day]);
+  function routineForRevision(revision) {
+    if (revision === REVISION) return ROUTINE;
+    if (revision === 3) return PREVIOUS_ROUTINE;
+    return LEGACY_ROUTINE;
+  }
   function refreshEmptySessions(state) {
     for (const session of Object.values(state.sessions)) {
       if (session.routineRevision === REVISION && !hasRecord(session)) {
@@ -96,15 +104,23 @@ const Plan = (() => {
   function upgrade(input) {
     if (input?.revision === REVISION) return validate(input);
     if (!PROFILE.acceptsAthlete(input?.athlete) || input.version !== 1 ||
-        ![undefined, 1, 2].includes(input.revision) || !Array.isArray(input.exercises)) {
+        ![undefined, 1, 2, 3].includes(input.revision) || !Array.isArray(input.exercises)) {
       throw Error('Pauta anterior inválida.');
     }
 
-    // The new program owns its training dose. Keep coach videos for matching exercises.
-    const videos = new Map(input.exercises.map(item => [item?.id, item?.video]));
+    const priorSlots = new Map(input.exercises.map(item => [item?.id, item]));
+    const priorVideos = new Map(input.exercises.filter(item => typeof item?.id === 'string')
+      .map(item => [item.id.replace(/^\d+:/, ''), item.video]));
     const next = current();
     for (const item of next.exercises) {
-      const video = videos.get(item.id.split(':')[1]);
+      const prior = priorSlots.get(item.id);
+      // Revision 3 used these same two leg days. Keep any coach adjustments there.
+      if (input.revision === 3 && /^[02]:/.test(item.id) && validDose(prior)) {
+        item.sets = prior.sets;
+        item.reps = prior.reps;
+        item.rir = [...prior.rir];
+      }
+      const video = prior?.video ?? priorVideos.get(item.id.split(':')[1]);
       if (typeof video === 'string' && safeVideo(video)) item.video = video;
     }
     return validate(next);
@@ -119,9 +135,10 @@ const Plan = (() => {
   function decode(text) {
     if (text.length > 140000) throw Error('Enlace demasiado largo.');
     const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
-    return validate(JSON.parse(new TextDecoder().decode(bytes)));
+    const input = JSON.parse(new TextDecoder().decode(bytes));
+    return input?.revision === 3 ? upgrade(input) : validate(input);
   }
 
   return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, validate, current, apply, upgrade,
-    forDay, hasRecord, refreshEmptySessions, encode, decode };
+    forDay, routineForRevision, hasRecord, refreshEmptySessions, encode, decode };
 })();

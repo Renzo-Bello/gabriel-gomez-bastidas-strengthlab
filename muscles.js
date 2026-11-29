@@ -1,5 +1,7 @@
 'use strict';
 const MUSCLES={
+ 'press-inclinado-mancuernas':[['chest','shoulders','triceps'],'Pectoral mayor · deltoides anterior · tríceps'],
+ 'triceps-polea-sobre-cabeza':[['triceps'],'Tríceps'],
  'press-banca':[['chest','triceps','shoulders'],'Pectoral mayor · tríceps · deltoides anterior'],
  'sentadilla-pendular':[['quads','glutes'],'Cuádriceps · glúteos'],
  'sentadilla-libre':[['quads','glutes','adductors'],'Cuádriceps · glúteos · aductores'],

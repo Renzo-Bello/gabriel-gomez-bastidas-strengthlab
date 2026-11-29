@@ -17,6 +17,6 @@ function renderTrainingWeeks(){
   return '<button type="button" class="training-week '+(i===selected?'active':'')+'" data-training-week="'+i+'" aria-pressed="'+(i===selected)+'"><span>Semana '+(i+1)+'</span><small>'+pretty(w.start)+' — '+pretty(w.end)+'</small><strong>'+(i===current?'Actual':i>current?'Próxima':'Anterior')+'</strong><small>'+completed+' / '+ROUTINE.length+' días completados</small></button>';
  }).join('');
  $('training-weeks').querySelectorAll('button').forEach(b=>b.onclick=()=>openTrainingWeek(Number(b.dataset.trainingWeek)));
- $('training-week-summary').textContent=selected>=0&&selected<4?'Mes 1 → Semana '+(selected+1)+' · Piernas A · Torso A · Piernas B · Torso B':'La fecha seleccionada está fuera del mes 1. Puedes consultar tus registros o volver a una de sus cuatro semanas.';
+ $('training-week-summary').textContent=selected>=0&&selected<4?'Mes 1 → Semana '+(selected+1)+' · '+ROUTINE.map(d=>d.name).join(' · '):'La fecha seleccionada está fuera del mes 1. Puedes consultar tus registros o volver a una de sus cuatro semanas.';
 }
 renderTrainingWeeks();

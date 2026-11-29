@@ -11,7 +11,7 @@
  initial.programStart ||= Object.values(initial.sessions).filter(Plan.hasRecord).map(s=>s.date).sort()[0]||localToday;
  if(initial.routineRevision!==Plan.REVISION){
   if(initial.coachPlan){initial.previousCoachPlan=initial.coachPlan;try{initial.coachPlan=Plan.upgrade(initial.coachPlan);}catch{delete initial.coachPlan;}}
-  initial.routineRevision=Plan.REVISION;window.planLoadMessage='Tu pauta de cuatro días ya está disponible. Las sesiones anteriores siguen en Progreso.';
+  initial.routineRevision=Plan.REVISION;window.planLoadMessage='La pauta actualizada ya está disponible. Las sesiones anteriores siguen en Progreso.';
  }
  try{if(initial.coachPlan)initial.coachPlan=Plan.apply(initial.coachPlan);}catch{window.planLoadMessage='No se pudo recuperar la pauta. Puedes volver a importarla.';}
  Plan.refreshEmptySessions(initial);

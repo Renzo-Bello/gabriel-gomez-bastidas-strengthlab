@@ -31,8 +31,11 @@ const basic = (sets, reps) => [{ type: 'Básico', sets, reps, rir: '2' }];
 const accessory = (sets, reps) => [{ type: 'Accesorio', sets, reps, rir: '2' }];
 const abs = (reps) => [{ type: 'Abdominales', sets: 2, reps, rir: '2' }];
 
-const bench = (topReps) => exercise('press-banca', 'Press banca con barra', topAndBackOff(topReps, '10–12'), {
-  note: 'Referencia previa: 60 kg × 12. Elige la carga del día con RIR 2 y bájala en los back off para dejar unas 3 repeticiones en reserva.',
+const bench = () => exercise('press-banca', 'Press banca con barra', [
+  { type: 'Serie Bilbo', sets: 1, reps: '15–50', rir: '2' },
+  { type: 'Back off', sets: 2, reps: '8–12', rir: '3' },
+], {
+  note: 'Después de calentar, haz la serie Bilbo con alrededor del 50 % de tu 1RM estimado. Baja con control y sube con intención rápida. Para con unas 2 repeticiones en reserva. Para los back off, elige una carga que te permita hacer 8–12 repeticiones controladas a RIR 3.',
 });
 const hipThrust = () => exercise('hip-thrust', 'Hip thrust', basic(3, '12'), {
   note: 'Referencia previa: 120 kg × 12. Haz una pausa breve arriba con la pelvis estable.',
@@ -66,7 +69,7 @@ const crunch = () => exercise('crunch-suelo', 'Crunch en suelo', abs('12–15'),
 
 const TRAINING_DAYS = [
   {
-    name: 'Piernas A',
+    name: 'Pierna A',
     subtitle: 'Sentadilla pendular, glúteos y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
@@ -84,22 +87,30 @@ const TRAINING_DAYS = [
     ],
   },
   {
-    name: 'Torso A',
-    subtitle: 'Pecho, brazos, remo y abdominales',
+    name: 'Superior A',
+    subtitle: 'Pecho, espalda y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
-      bench('8–10'),
+      bench(),
+      exercise('press-inclinado-mancuernas', 'Press inclinado con mancuernas', basic(3, '8–12'), {
+        note: 'Controla la bajada y registra los kg de cada mancuerna.',
+      }),
+      peck(2),
       exercise('remo-polea-baja', 'Remo sentado en polea baja', basic(3, '8–12'), {
         note: 'Lleva los codos hacia atrás sin balancear el torso.',
       }),
-      peck(3),
-      biceps(3),
-      triceps(3),
+      exercise('jalon', 'Jalón al pecho en polea alta', basic(3, '8–12'), {
+        image: 'assets/ai-jalon.jpg',
+        note: 'Baja el agarre hacia la parte alta del pecho con el torso estable.',
+      }),
+      exercise('remo-al-pecho', 'Remo al pecho en polea', accessory(2, '10–12'), {
+        note: 'Lleva el agarre hacia la parte alta del pecho con los codos abiertos.',
+      }),
       crunch(),
     ],
   },
   {
-    name: 'Piernas B',
+    name: 'Pierna B',
     subtitle: 'Sentadilla libre, glúteos y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
@@ -118,21 +129,19 @@ const TRAINING_DAYS = [
     ],
   },
   {
-    name: 'Torso B',
-    subtitle: 'Pecho, brazos, jalón, remo al pecho y abdominales',
+    name: 'Brazos',
+    subtitle: 'Bíceps, tríceps y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
-      bench('8–12'),
-      exercise('jalon', 'Jalón al pecho en polea alta', basic(3, '8–12'), {
-        image: 'assets/ai-jalon.jpg',
-        note: 'Baja el agarre hacia la parte alta del pecho con el torso estable.',
+      biceps(3),
+      triceps(3),
+      exercise('predicador-unilateral', 'Curl de bíceps predicador unilateral', accessory(3, '10–12'), {
+        image: 'assets/ai-predicador-unilateral.jpg',
+        note: 'Haz las repeticiones por brazo y registra los kg de la mancuerna.',
       }),
-      exercise('remo-al-pecho', 'Remo al pecho en polea', basic(2, '10–12'), {
-        note: 'Lleva el agarre a la parte alta del pecho con los codos abiertos y los hombros lejos de las orejas.',
+      exercise('triceps-polea-sobre-cabeza', 'Extensión de tríceps en polea sobre la cabeza', accessory(3, '12–15'), {
+        note: 'Mantén los codos estables y controla el regreso de la cuerda.',
       }),
-      peck(2),
-      biceps(2),
-      triceps(2),
       crunch(),
     ],
   },

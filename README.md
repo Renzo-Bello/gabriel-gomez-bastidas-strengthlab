@@ -4,12 +4,12 @@ Programa de cuatro días para Gabriel Gómez Bastidas, con hasta 60 minutos de p
 
 | Día | Enfoque | Primer básico |
 | --- | --- | --- |
-| 1 · Piernas A | Piernas, glúteos y abdominales | Sentadilla pendular |
-| 2 · Torso A | Pecho, brazos, remo y abdominales | Press banca |
-| 3 · Piernas B | Piernas, glúteos y abdominales | Sentadilla libre |
-| 4 · Torso B | Pecho, brazos, jalón, remo y abdominales | Press banca |
+| 1 · Pierna A | Piernas, glúteos y abdominales | Sentadilla pendular |
+| 2 · Superior A | Tres ejercicios de pecho, tres de espalda y abdominales | Press banca con serie Bilbo |
+| 3 · Pierna B | Piernas, glúteos y abdominales | Sentadilla libre |
+| 4 · Brazos | Bíceps, tríceps y abdominales | Curl de bíceps en polea |
 
-El primer básico de cada día incluye 1 top set con RIR 2 y 2 back off con RIR 3. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios.
+Superior A abre con una serie Bilbo en press banca y dos back off de 8–12 repeticiones. Las sentadillas mantienen un top set y dos back off. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
 
 ## Abrir en local
 
