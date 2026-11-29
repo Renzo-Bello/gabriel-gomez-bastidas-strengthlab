@@ -7,7 +7,7 @@ const fmt=n=>Number(n).toLocaleString('es-CL',{maximumFractionDigits:2});
 const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 function setsFor(ex){return ex.blocks.flatMap(b=>Array.from({length:b.sets},()=>({type:b.type,reps:b.reps})));}
 function sessionKey(s){
- const suffix=[3,4,5,6,Plan.REVISION].includes(s.routineRevision)?'_v'+s.routineRevision:'';
+ const suffix=[3,4,5,6,7,Plan.REVISION].includes(s.routineRevision)?'_v'+s.routineRevision:'';
  return s.date+'_'+s.day+suffix;
 }
 function session(){

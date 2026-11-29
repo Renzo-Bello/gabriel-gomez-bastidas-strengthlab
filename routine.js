@@ -42,7 +42,7 @@ const bench = () => exercise('press-banca', 'Press banca con barra', [
 const TRAINING_DAYS = [
   {
     name: 'Pierna Anterior',
-    subtitle: 'Cuádriceps, gemelos y abdominales',
+    subtitle: 'Cuádriceps, aductores, gemelos y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
       exercise('sentadilla-libre', 'Sentadilla libre con barra', rpeBlock('Básico', 4, '6', 7), {
@@ -54,6 +54,9 @@ const TRAINING_DAYS = [
       }),
       exercise('gemelos-maquina', 'Elevación de gemelos en máquina', rpeBlock('Accesorio', 3, '10', 10), {
         note: 'Pausa un instante abajo y sube sin rebote.',
+      }),
+      exercise('aductores', 'Aducción de cadera en máquina', rpeBlock('Accesorio', 2, '12–20', 10), {
+        note: 'Junta las piernas con control y mantén la espalda apoyada.',
       }),
       exercise('crunch-maquina', 'Crunch abdominal en máquina', rpeBlock('Abdominales', 3, '10', 10), {
         note: 'Acerca las costillas a la pelvis y vuelve con control. Conserva el recorrido en la última repetición.',
@@ -96,6 +99,9 @@ const TRAINING_DAYS = [
       }),
       exercise('leg-curl', 'Curl femoral', rpeBlock('Accesorio', 3, '10', 10), {
         note: 'Alinea la rodilla con el eje del equipo y controla el regreso.',
+      }),
+      exercise('abduccion-cadera', 'Abducción de cadera en máquina', rpeBlock('Accesorio', 2, '12–20', 10), {
+        note: 'Separa las rodillas con control y mantén la pelvis estable.',
       }),
       exercise('crunch-inverso', 'Crunch inverso', rpeBlock('Abdominales', 2, '10–15', 10), {
         body: true,
