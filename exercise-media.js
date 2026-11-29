@@ -1,6 +1,9 @@
 'use strict';
 
 const exerciseVideoIds = {
+  'crunch-maquina': 'yH2cFvR0VFI',
+  'peso-muerto-rumano': 'ZEnWV4kguKc',
+  'peso-muerto-rumano-mancuernas': 'QFbZevA7dps',
   'sentadilla-pendular': 'BdcZWDiIwXA',
   'hip-thrust': 'zbcGIPsNO6g',
   'leg-curl': '0RBoeJ5lN3Y',

@@ -4,12 +4,12 @@ Programa de cuatro días para Gabriel Gómez Bastidas, con hasta 60 minutos de p
 
 | Día | Enfoque | Primer básico |
 | --- | --- | --- |
-| 1 · Pierna A | Piernas, glúteos y abdominales | Sentadilla pendular |
+| 1 · Pierna Anterior | Cuádriceps, gemelos y abdominales | Sentadilla libre · 4 × 6 a RPE 7 · tempo 3-0-0 |
 | 2 · Superior A | Tres ejercicios de pecho, tres de espalda y abdominales | Press banca con serie Bilbo |
-| 3 · Pierna B | Piernas, glúteos y abdominales | Sentadilla libre |
+| 3 · Pierna Posterior | Isquiotibiales, glúteos y abdominales | Peso muerto rumano · 3 × 8 a RPE 7 |
 | 4 · Brazos | Bíceps, tríceps y abdominales | Curl de bíceps en polea |
 
-Superior A abre con una serie Bilbo en press banca y dos back off de 8–12 repeticiones. Las sentadillas mantienen un top set y dos back off. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
+Superior A abre con una serie Bilbo en press banca y dos back off de 8–12 repeticiones. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
 
 ## Abrir en local
 
@@ -18,7 +18,9 @@ Desde la raíz, ejecuta `python3 -m http.server 8000` y abre `http://localhost:8
 ## Ajustar la pauta
 
 - `routine.js` define los días, ejercicios y bloques de la rutina.
-- «Editar pauta» permite cambiar series, repeticiones, RIR y videos de los ejercicios existentes.
+- «Editar pauta» permite cambiar series, repeticiones, intensidad y videos de los ejercicios existentes.
 - El registro de Gabriel Gómez Bastidas se guarda en el navegador y conserva la pauta de cada sesión registrada. En «Progreso» se pueden consultar las cargas del gimnasio, registrar el peso corporal y descargar una copia con ambos historiales. «Reporte» permite exportar el resumen semanal.
 
 Cada ficha incluye una imagen con los músculos principales resaltados y un video de referencia. En «Intercambiar ejercicio» se puede elegir otra variante para esa sesión antes de registrar series. Los archivos y videos se documentan en IMAGES.md.
+
+En los días de pierna, toca el RPE pautado para consultar la escala. En la sentadilla, el tempo 3-0-0 indica tres segundos de bajada, sin pausa y una subida con intención rápida y control. [Escala RPE basada en repeticiones en reserva](https://doi.org/10.1519/JSC.0000000000001049)

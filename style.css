@@ -166,3 +166,50 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 .swap-note {
   color: var(--muted);
 }
+
+.effort-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0;
+}
+.effort-help p { margin: 0; font-size: 12px; }
+.ex-meta .exercise-tempo { color: var(--gold); margin: 5px 0; }
+.rpe-target {
+  background: #272016;
+  border: 1px solid #51412a;
+  border-radius: 6px;
+  justify-self: center;
+  align-self: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 7px;
+}
+.rpe-target span { font-size: 11px; }
+#rpe-guide {
+  box-sizing: border-box;
+  padding: 22px;
+  max-width: min(530px, calc(100vw - 28px));
+  max-height: 90dvh;
+  overflow: auto;
+}
+#rpe-guide .rpe-guide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#rpe-guide h2 { margin: 0; font-size: 23px; }
+#rpe-guide button { position: static; width: auto; height: auto; border-radius: 6px; }
+#rpe-guide p { margin: 12px 0; }
+.rpe-guide-scale { margin: 14px 0; }
+.rpe-guide-scale > div {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rpe-guide-scale dt { color: var(--gold); font: 600 14px var(--mono); }
+.rpe-guide-scale dd { margin: 0; font-size: 13px; }

@@ -1,5 +1,8 @@
 'use strict';
 const MUSCLES={
+ 'crunch-maquina':[['abs'],'Recto abdominal'],
+ 'peso-muerto-rumano':[['hamstrings','glutes'],'Isquiotibiales · glúteo mayor'],
+ 'peso-muerto-rumano-mancuernas':[['hamstrings','glutes'],'Isquiotibiales · glúteo mayor'],
  'press-plano-mancuernas':[['chest','triceps','shoulders'],'Pectoral mayor · deltoides anterior · tríceps'],
  'press-pecho-maquina':[['chest','triceps','shoulders'],'Pectoral mayor · deltoides anterior · tríceps'],
  'cruce-poleas':[['chest'],'Pectoral mayor'],

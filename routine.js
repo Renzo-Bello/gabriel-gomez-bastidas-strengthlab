@@ -15,19 +15,20 @@ const CARDIO_MINUTES = 20;
 
 // Each occurrence gets its own set prescription. Exercise IDs link load history across days.
 function exercise(id, name, blocks, options = {}) {
-  const { note = '', body = false } = options;
+  const { note = '', body = false, intensity, tempo } = options;
   const { image = '', video = '' } = EXERCISE_MEDIA[id] || {};
   return {
-    id, name, image, note, body, video,
+    id, name, image, note, body, video, intensity, tempo,
     blocks: blocks.map(({ type, sets, reps }) => ({ type, sets, reps })),
     targetRir: blocks.flatMap(({ sets, rir }) => Array(sets).fill(rir)),
   };
 }
 
-const topAndBackOff = (topReps, backOffReps) => [
-  { type: 'Top set', sets: 1, reps: topReps, rir: '2' },
-  { type: 'Back off', sets: 2, reps: backOffReps, rir: '3' },
-];
+// Store repetitions in reserve so existing logs and shared plans remain compatible.
+function rpeBlock(type, sets, reps, rpe) {
+  return [{ type, sets, reps, rir: rpe === undefined ? '' : String(10 - rpe) }];
+}
+
 const basic = (sets, reps) => [{ type: 'Básico', sets, reps, rir: '2' }];
 const accessory = (sets, reps) => [{ type: 'Accesorio', sets, reps, rir: '2' }];
 const abs = (reps) => [{ type: 'Abdominales', sets: 2, reps, rir: '2' }];
@@ -38,18 +39,6 @@ const bench = () => exercise('press-banca', 'Press banca con barra', [
 ], {
   note: 'Después de calentar, haz la serie Bilbo con alrededor del 50 % de tu 1RM estimado. Baja con control y sube con intención rápida. Para con unas 2 repeticiones en reserva. Para los back off, elige una carga que te permita hacer 8–12 repeticiones controladas a RIR 3.',
 });
-const hipThrust = () => exercise('hip-thrust', 'Hip thrust', basic(3, '12'), {
-  note: 'Referencia previa: 120 kg × 12. Haz una pausa breve arriba con la pelvis estable.',
-});
-const legCurl = (sets) => exercise('leg-curl', 'Curl femoral', accessory(sets, '10–15'), {
-  note: 'Ajusta la máquina y registra tu carga inicial cuando completes el rango con el RIR pautado.',
-});
-const legExtension = () => exercise('leg-extension', 'Extensión de piernas', accessory(3, '12'), {
-  note: 'Referencia previa: 126 kg × 12 en tu máquina. Controla la bajada durante 2–3 segundos.',
-});
-const calves = () => exercise('gemelos-maquina', 'Elevación de gemelos en máquina', accessory(2, '12–15'), {
-  note: 'Carga previa por confirmar. Anota los kg reales que permitan completar el rango con el RIR pautado. Pausa abajo y sube sin rebote.',
-});
 const peck = (sets) => exercise('peck', 'Pec deck', accessory(sets, '12–15'), {
 });
 const biceps = (sets) => exercise('curl-polea', 'Curl de bíceps en polea', accessory(sets, '12'), {
@@ -58,30 +47,33 @@ const biceps = (sets) => exercise('curl-polea', 'Curl de bíceps en polea', acce
 const triceps = (sets) => exercise('triceps-polea', 'Extensión de tríceps en polea', accessory(sets, '10–15'), {
   note: 'Carga anterior por confirmar: unos 64 kg. Anota el peso real y mantén los codos cerca del cuerpo.',
 });
-const reverseCrunch = () => exercise('crunch-inverso', 'Crunch inverso', abs('10–15'), {
-  body: true, note: 'Eleva la pelvis sin balancear las piernas.',
-});
 const crunch = () => exercise('crunch-suelo', 'Crunch en suelo', abs('12–15'), {
   body: true, note: 'Acerca las costillas a la pelvis sin tirar del cuello.',
 });
 
 const TRAINING_DAYS = [
   {
-    name: 'Pierna A',
-    subtitle: 'Sentadilla pendular, glúteos y abdominales',
+    name: 'Pierna Anterior',
+    subtitle: 'Cuádriceps, gemelos y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
-      exercise('sentadilla-pendular', 'Sentadilla pendular', topAndBackOff('8–12', '10–12'), {
-        note: 'Referencia previa: 80 kg × 12. Tras el top set, reduce la carga para cumplir las repeticiones con RIR 3.',
+      exercise('sentadilla-libre', 'Sentadilla libre con barra', rpeBlock('Básico', 4, '6', 7), {
+        intensity: 'RPE',
+        tempo: '3-0-0',
+        note: 'Baja en 3 segundos, cambia de dirección sin pausa y sube con intención rápida y control. Haz las series de aproximación antes de las 4 de trabajo.',
       }),
-      hipThrust(),
-      legCurl(3),
-      legExtension(),
-      calves(),
-      exercise('abduccion-cadera', 'Abducción de cadera en máquina', accessory(2, '12–20'), {
-        note: 'Abre las rodillas con control y mantén estable la pelvis.',
+      exercise('leg-extension', 'Extensión de cuádriceps', rpeBlock('Accesorio', 4, '10', 10), {
+        intensity: 'RPE',
+        note: 'Controla la bajada. La última repetición debe salir completa y con buena técnica.',
       }),
-      reverseCrunch(),
+      exercise('gemelos-maquina', 'Elevación de gemelos en máquina', rpeBlock('Accesorio', 3, '10'), {
+        intensity: 'RPE',
+        note: 'Pausa un instante abajo y sube sin rebote.',
+      }),
+      exercise('crunch-maquina', 'Crunch abdominal en máquina', rpeBlock('Abdominales', 3, '10', 10), {
+        intensity: 'RPE',
+        note: 'Acerca las costillas a la pelvis y vuelve con control. Conserva el recorrido en la última repetición.',
+      }),
     ],
   },
   {
@@ -107,21 +99,27 @@ const TRAINING_DAYS = [
     ],
   },
   {
-    name: 'Pierna B',
-    subtitle: 'Sentadilla libre, glúteos y abdominales',
+    name: 'Pierna Posterior',
+    subtitle: 'Isquiotibiales, glúteos y abdominales',
     cardioMinutes: CARDIO_MINUTES,
     exercises: [
-      exercise('sentadilla-libre', 'Sentadilla libre con barra', topAndBackOff('8–10', '10–12'), {
-        note: 'Referencia previa: 125 kg × 12. Haz las series de aproximación y ajusta la carga del día según el RIR y la técnica.',
+      exercise('peso-muerto-rumano', 'Peso muerto rumano con barra', rpeBlock('Básico', 3, '8', 7), {
+        intensity: 'RPE',
+        note: 'Lleva la cadera hacia atrás con las rodillas levemente flexionadas. Mantén la barra cerca del cuerpo y detén la bajada donde aún puedas mantener la espalda neutra.',
       }),
-      hipThrust(),
-      legCurl(2),
-      legExtension(),
-      calves(),
-      exercise('aductores', 'Aducción de cadera en máquina', accessory(2, '12–20'), {
-        note: 'Cierra las piernas de forma controlada y mantén la espalda apoyada.',
+      exercise('hip-thrust', 'Hip thrust', rpeBlock('Básico', 3, '10', 8), {
+        intensity: 'RPE',
+        note: 'Haz una pausa breve arriba con la pelvis estable.',
       }),
-      reverseCrunch(),
+      exercise('leg-curl', 'Curl femoral', rpeBlock('Accesorio', 3, '10', 8), {
+        intensity: 'RPE',
+        note: 'Alinea la rodilla con el eje del equipo y controla el regreso.',
+      }),
+      exercise('crunch-inverso', 'Crunch inverso', rpeBlock('Abdominales', 2, '10–15', 8), {
+        intensity: 'RPE',
+        body: true,
+        note: 'Eleva la pelvis sin balancear las piernas.',
+      }),
     ],
   },
   {

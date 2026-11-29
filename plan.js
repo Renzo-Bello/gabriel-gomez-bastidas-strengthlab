@@ -1,7 +1,7 @@
 'use strict';
 
 const Plan = (() => {
-  const REVISION = 4;
+  const REVISION = 5;
   const RIR = ['', '5+', '5', '4', '3', '2', '1', '0', 'F'];
   const BLOCK_TYPES = ['Main', 'Básico', 'Top set', 'Serie Bilbo', 'Back off', 'Accesorio', 'Abdominales'];
 
@@ -92,6 +92,7 @@ const Plan = (() => {
   const forDay = day => structuredClone(ROUTINE[day]);
   function routineForRevision(revision) {
     if (revision === REVISION) return ROUTINE;
+    if (revision === 4) return LEGACY_SPLIT_ROUTINE;
     if (revision === 3) return PREVIOUS_ROUTINE;
     return LEGACY_ROUTINE;
   }
@@ -107,7 +108,7 @@ const Plan = (() => {
   function upgrade(input) {
     if (input?.revision === REVISION) return validate(input);
     if (!PROFILE.acceptsAthlete(input?.athlete) || input.version !== 1 ||
-        ![undefined, 1, 2, 3].includes(input.revision) || !Array.isArray(input.exercises)) {
+        ![undefined, 1, 2, 3, 4].includes(input.revision) || !Array.isArray(input.exercises)) {
       throw Error('Pauta anterior inválida.');
     }
 
@@ -117,8 +118,8 @@ const Plan = (() => {
     const next = current();
     for (const item of next.exercises) {
       const prior = priorSlots.get(item.id);
-      // Revision 3 used these same two leg days. Keep any coach adjustments there.
-      if (input.revision === 3 && /^[02]:/.test(item.id) && validDose(prior)) {
+      // Version 4 kept the same upper-body and arms sessions.
+      if (input.revision === 4 && /^[13]:/.test(item.id) && validDose(prior)) {
         item.sets = prior.sets;
         item.reps = prior.reps;
         item.rir = [...prior.rir];
@@ -139,7 +140,7 @@ const Plan = (() => {
     if (text.length > 140000) throw Error('Enlace demasiado largo.');
     const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
     const input = JSON.parse(new TextDecoder().decode(bytes));
-    return input?.revision === 3 ? upgrade(input) : validate(input);
+    return [3, 4].includes(input?.revision) ? upgrade(input) : validate(input);
   }
 
   return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, validate, current, apply, upgrade,
