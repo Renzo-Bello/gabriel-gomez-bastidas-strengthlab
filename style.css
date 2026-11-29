@@ -145,3 +145,24 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
     grid-column: 1 / -1;
   }
 }
+
+.exercise-swap, .swap-note {
+  margin: 8px 20px 12px;
+  font-size: 12px;
+}
+.exercise-swap summary {
+  display: list-item;
+  width: fit-content;
+  padding: 8px 0;
+  color: var(--gold);
+  cursor: pointer;
+}
+.swap-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0 8px;
+}
+.swap-note {
+  color: var(--muted);
+}

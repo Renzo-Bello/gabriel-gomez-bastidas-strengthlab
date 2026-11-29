@@ -1,5 +1,18 @@
 'use strict';
 const MUSCLES={
+ 'press-plano-mancuernas':[['chest','triceps','shoulders'],'Pectoral mayor · deltoides anterior · tríceps'],
+ 'press-pecho-maquina':[['chest','triceps','shoulders'],'Pectoral mayor · deltoides anterior · tríceps'],
+ 'cruce-poleas':[['chest'],'Pectoral mayor'],
+ 'remo-pecho-apoyado':[['back','shoulders','biceps'],'Dorsal ancho · espalda media · deltoides posterior'],
+ 'dominada-asistida':[['back','biceps'],'Dorsal ancho · bíceps'],
+ 'curl-femoral-sentado':[['hamstrings'],'Isquiotibiales'],
+ 'hip-thrust-maquina':[['glutes'],'Glúteo mayor'],
+ 'curl-mancuernas':[['biceps'],'Bíceps braquial'],
+ 'prensa-piernas':[['quads','glutes'],'Cuádriceps · glúteos'],
+ 'gemelos-mancuernas':[['calves'],'Gemelos · sóleo'],
+ 'abduccion-polea':[['glutes'],'Glúteo medio · glúteo menor'],
+ 'aduccion-polea':[['adductors'],'Aductores de cadera'],
+ 'triceps-cuerda':[['triceps'],'Tríceps'],
  'press-inclinado-mancuernas':[['chest','shoulders','triceps'],'Pectoral mayor · deltoides anterior · tríceps'],
  'triceps-polea-sobre-cabeza':[['triceps'],'Tríceps'],
  'press-banca':[['chest','triceps','shoulders'],'Pectoral mayor · tríceps · deltoides anterior'],

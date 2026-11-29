@@ -75,15 +75,18 @@ const Plan = (() => {
         ex.blocks.push({ type: backOff.type, sets: item.sets - 1, reps: ranges[1] || firstReps });
       }
       ex.targetRir = item.rir;
-      ex.video = item.video;
+      ex.video = item.video || EXERCISE_MEDIA[ex.id]?.video || '';
     }
     return clean;
   }
 
+  function hasExerciseRecord(sets) {
+    return sets?.some(set => set && (set.kg !== '' || set.reps !== '' || (set.rir ?? '') !== '' || set.done)) ?? false;
+  }
+
   function hasRecord(session) {
     return session.cardioDone || session.cardioSkipped || session.finished ||
-      Object.values(session.entries || {}).some(sets => sets.some(set =>
-        set && (set.kg !== '' || set.reps !== '' || (set.rir ?? '') !== '' || set.done)));
+      Object.values(session.entries || {}).some(hasExerciseRecord);
   }
 
   const forDay = day => structuredClone(ROUTINE[day]);
@@ -140,5 +143,5 @@ const Plan = (() => {
   }
 
   return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, validate, current, apply, upgrade,
-    forDay, routineForRevision, hasRecord, refreshEmptySessions, encode, decode };
+    forDay, routineForRevision, hasExerciseRecord, hasRecord, refreshEmptySessions, encode, decode };
 })();

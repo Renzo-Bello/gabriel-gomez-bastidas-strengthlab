@@ -21,4 +21,4 @@ Desde la raíz, ejecuta `python3 -m http.server 8000` y abre `http://localhost:8
 - «Editar pauta» permite cambiar series, repeticiones, RIR y videos de los ejercicios existentes.
 - El registro de Gabriel Gómez Bastidas se guarda en el navegador y conserva la pauta de cada sesión registrada. En «Progreso» se pueden consultar las cargas del gimnasio, registrar el peso corporal y descargar una copia con ambos historiales. «Reporte» permite exportar el resumen semanal.
 
-Las imágenes se documentan en IMAGES.md y sus condiciones de uso en IMAGE-LICENSE.md.
+Cada ficha incluye una imagen con los músculos principales resaltados y un video de referencia. En «Intercambiar ejercicio» se puede elegir otra variante para esa sesión antes de registrar series. Los archivos y videos se documentan en IMAGES.md.
