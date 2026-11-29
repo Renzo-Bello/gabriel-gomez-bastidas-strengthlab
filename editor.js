@@ -4,7 +4,7 @@ function renderEditor(){
  $('plan-fields').querySelectorAll('[data-plan-sets]').forEach(input=>input.oninput=()=>{if(!input.validity.valid)return;const field=input.closest('fieldset'),box=field.querySelector('.plan-rirs'),values=[...box.querySelectorAll('select')].map(x=>x.value);box.innerHTML=Array.from({length:Number(input.value)},(_,i)=>`<label>Serie ${i+1}<select data-plan-rir="${i}" aria-label="RPE pautado, serie ${i+1}">${rpeOptions(values[i]||'')}</select></label>`).join('');});
  $('plan-link-box').hidden=true;$('plan-status').textContent='';
 }
-function formPlan(){return Plan.validate({version:1,revision:Plan.REVISION,athlete:PROFILE.id,exercises:[...$('plan-fields').querySelectorAll('[data-plan-ex]')].map(el=>({id:el.dataset.planEx,sets:Number(el.querySelector('[data-plan-sets]').value),reps:el.querySelector('[data-plan-reps]').value.trim(),rir:Array.from({length:Number(el.querySelector('[data-plan-sets]').value)},(_,i)=>el.querySelectorAll('[data-plan-rir]')[i]?.value||''),video:el.querySelector('[data-plan-video]').value.trim()}))});}
+function formPlan(){return Plan.validate({version:1,revision:Plan.REVISION,athlete:PROFILE.id,programId:PUBLISHED_PROGRAM_ID,exercises:[...$('plan-fields').querySelectorAll('[data-plan-ex]')].map(el=>({id:el.dataset.planEx,sets:Number(el.querySelector('[data-plan-sets]').value),reps:el.querySelector('[data-plan-reps]').value.trim(),rir:Array.from({length:Number(el.querySelector('[data-plan-sets]').value)},(_,i)=>el.querySelectorAll('[data-plan-rir]')[i]?.value||''),video:el.querySelector('[data-plan-video]').value.trim()}))});}
 function savePlan(plan){
  const next=structuredClone(state);next.coachPlan=Plan.validate(plan);
  if(!window.Cloud.save(next))throw Error('No se pudo guardar la pauta en este navegador.');
@@ -12,7 +12,7 @@ function savePlan(plan){
  $('plan-status').textContent='Pauta guardada. Comparte el enlace para que Gabriel reciba estos ajustes.';
 }
 function openEditor(){renderEditor();showTab('coach');}
- $('edit-plan').onclick=openEditor;$('close-editor').onclick=()=>showTab('registro');
+ if($('edit-plan'))$('edit-plan').onclick=openEditor;$('close-editor').onclick=()=>showTab('registro');
  $('plan-form').onsubmit=e=>{e.preventDefault();try{savePlan(formPlan());$('plan-link-box').hidden=true;}catch(error){$('plan-status').textContent=error.message;}};
  $('share-plan').onclick=()=>{try{if(!$('plan-form').reportValidity())return;const plan=formPlan();savePlan(plan);const url=new URL(location.href);url.hash='plan='+Plan.encode(plan);$('plan-link').value=url.href;$('plan-link-box').hidden=false;$('plan-status').textContent='Enlace listo. Envíalo a Gabriel para aplicar la pauta en su dispositivo.';}catch(error){$('plan-status').textContent=error.message;}};
  $('copy-plan-link').onclick=async()=>{try{await navigator.clipboard.writeText($('plan-link').value);$('plan-status').textContent='Enlace copiado.';}catch{$('plan-link').focus();$('plan-link').select();$('plan-status').textContent='Selecciona y copia el enlace para compartirlo.';}};

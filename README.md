@@ -26,3 +26,11 @@ Cada ficha incluye una imagen con los músculos principales resaltados y un vide
 Toca el RPE pautado en cualquiera de los cuatro días para consultar la escala. La sentadilla libre se pauta a RPE 7 y el press banca a RPE 8 en la serie Bilbo y RPE 7 en los back off. Los demás ejercicios de la pauta activa van a RPE 10. La columna de repeticiones de la sentadilla muestra el tempo 3-0-0, que indica tres segundos de bajada, sin pausa y una subida con intención rápida y control. [Escala RPE basada en repeticiones en reserva](https://doi.org/10.1519/JSC.0000000000001049)
 
 En Pierna Anterior, la aducción en máquina va antes de los gemelos y se pauta en 3 × 10 a RPE 10.
+
+## Panel del entrenador
+
+Abre [Panel de Gabriel](https://renzo-bello.github.io/gabriel-gomez-bastidas-strengthlab/coach.html) desde el registro. En Rutina puedes cambiar el orden, añadir ejercicios de la biblioteca y editar bloques, series, repeticiones, RPE, tempo, videos e indicaciones. El borrador se guarda en el navegador.
+
+Para publicar, usa un token de acceso detallado de GitHub limitado a este repositorio con el permiso **Contents: Read and write**. El panel comprueba la publicación previa y guarda la nueva pauta en `published-program.js`. GitHub Pages la entrega al registro de Gabriel. Cada sesión que ya tiene datos conserva su pauta.
+
+En Seguimiento puedes abrir el respaldo JSON que descarga Gabriel desde Progreso para consultar sus series, cargas y evolución de peso. El panel lee ese respaldo en el navegador.

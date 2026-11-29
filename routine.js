@@ -39,7 +39,7 @@ const bench = () => exercise('press-banca', 'Press banca con barra', [
   note: 'Después de calentar, haz la serie Bilbo con alrededor del 50 % de tu 1RM estimado. Baja con control y sube con intención rápida. Termina a RPE 8. Para los back off, elige una carga que permita 8–12 repeticiones controladas a RPE 7.',
 });
 
-const TRAINING_DAYS = [
+const DEFAULT_TRAINING_DAYS = [
   {
     name: 'Pierna Anterior',
     subtitle: 'Cuádriceps, aductores, gemelos y abdominales',
@@ -137,4 +137,10 @@ const TRAINING_DAYS = [
   },
 ];
 
+const PUBLISHED_PROGRAM = (() => {
+  try { return ProgramConfig.normalize(window.GABRIEL_PROGRAM ?? null); }
+  catch { return null; }
+})();
+const PUBLISHED_PROGRAM_ID = PUBLISHED_PROGRAM?.id || '';
+const TRAINING_DAYS = PUBLISHED_PROGRAM?.days || DEFAULT_TRAINING_DAYS;
 const ROUTINE = structuredClone(TRAINING_DAYS);

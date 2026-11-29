@@ -2,8 +2,8 @@
 
 const Plan = (() => {
   const REVISION = 9;
-  const RIR = ['', '5+', '5', '4', '3', '2', '1', '0', 'F'];
-  const BLOCK_TYPES = ['Main', 'Básico', 'Top set', 'Serie Bilbo', 'Back off', 'Accesorio', 'Abdominales'];
+  const RIR = ProgramConfig.RESERVE_VALUES;
+  const BLOCK_TYPES = ProgramConfig.BLOCK_TYPES;
 
   const key = (day, id) => day + ':' + id;
   const slots = () => ROUTINE.flatMap((day, index) => day.exercises.map((ex, i) => ({
@@ -13,15 +13,8 @@ const Plan = (() => {
   })));
   const repsText = ex => ex.blocks.map(block => block.reps).join(' / ');
 
-  function safeVideo(value) {
-    if (!value) return '';
-    try {
-      const url = new URL(value);
-      return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password && value.length <= 2048 ? url.href : '';
-    } catch {
-      return '';
-    }
-  }
+  const safeVideo = ProgramConfig.video;
+  const belongsToProgram = input => (input?.programId || '') === PUBLISHED_PROGRAM_ID;
 
   function validDose(item) {
     return item && Number.isInteger(item.sets) && item.sets >= 1 && item.sets <= 8 &&
@@ -30,6 +23,7 @@ const Plan = (() => {
   }
 
   function validate(input) {
+    if (!belongsToProgram(input)) throw Error('La pauta corresponde a una publicación anterior.');
     const available = new Set(slots().map(slot => slot.id));
     if (!input || input.version !== 1 || input.revision !== REVISION || !PROFILE.acceptsAthlete(input.athlete) ||
         !Array.isArray(input.exercises) || input.exercises.length !== available.size) {
@@ -43,12 +37,12 @@ const Plan = (() => {
       }
       return { id: item.id, sets: item.sets, reps: item.reps, rir: [...item.rir], video: safeVideo(item.video) };
     });
-    return { version: 1, revision: REVISION, athlete: PROFILE.id, exercises };
+    return { version: 1, revision: REVISION, athlete: PROFILE.id, programId: PUBLISHED_PROGRAM_ID, exercises };
   }
 
   function current() {
     return {
-      version: 1, revision: REVISION, athlete: PROFILE.id,
+      version: 1, revision: REVISION, athlete: PROFILE.id, programId: PUBLISHED_PROGRAM_ID,
       exercises: slots().map(({ id, ex }) => ({
         id,
         sets: ex.targetRir.length,
@@ -64,6 +58,11 @@ const Plan = (() => {
     const byId = new Map(clean.exercises.map(item => [item.id, item]));
     for (const { id, ex, base } of slots()) {
       const item = byId.get(id);
+      if (item.sets === ex.targetRir.length && item.reps === repsText(ex)) {
+        ex.targetRir = item.rir;
+        ex.video = item.video || EXERCISE_MEDIA[ex.id]?.video || '';
+        continue;
+      }
       const [first, backOff] = base.blocks;
       // A pair of rep ranges edits the first set and back off independently.
       // One range applies to both blocks.
@@ -105,11 +104,14 @@ const Plan = (() => {
       if (session.routineRevision === REVISION && !hasRecord(session)) {
         session.plan = forDay(session.day);
         session.entries = {};
+        try { validateExerciseSwaps(session, session.plan); }
+        catch { delete session.exerciseSwaps; }
       }
     }
   }
 
   function upgrade(input) {
+    if (!belongsToProgram(input)) throw Error('La pauta corresponde a una publicación anterior.');
     if (input?.revision === REVISION) return validate(input);
     if (!PROFILE.acceptsAthlete(input?.athlete) || input.version !== 1 ||
         ![undefined, 1, 2, 3, 4, 5, 6, 7, 8].includes(input.revision) || !Array.isArray(input.exercises)) {
@@ -160,6 +162,6 @@ const Plan = (() => {
     return [3, 4, 5, 6, 7, 8].includes(input?.revision) ? upgrade(input) : validate(input);
   }
 
-  return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, validate, current, apply, upgrade,
+  return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, belongsToProgram, validate, current, apply, upgrade,
     forDay, routineForRevision, hasExerciseRecord, hasRecord, refreshEmptySessions, encode, decode };
 })();

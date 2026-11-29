@@ -9,6 +9,14 @@
  catch { initial.bodyWeights={};readError=true; }
  const now=new Date(),localToday=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  initial.programStart ||= Object.values(initial.sessions).filter(Plan.hasRecord).map(s=>s.date).sort()[0]||localToday;
+ if(PUBLISHED_PROGRAM_ID && initial.publishedProgramId!==PUBLISHED_PROGRAM_ID){
+  if(initial.coachPlan&&!Plan.belongsToProgram(initial.coachPlan)){
+   initial.previousCoachPlan=initial.coachPlan;
+   delete initial.coachPlan;
+  }
+  initial.publishedProgramId=PUBLISHED_PROGRAM_ID;
+  window.planLoadMessage='Ya está disponible la pauta publicada por Renzo.';
+ }
  if(initial.routineRevision!==Plan.REVISION){
   if(initial.coachPlan){initial.previousCoachPlan=initial.coachPlan;try{initial.coachPlan=Plan.upgrade(initial.coachPlan);}catch{delete initial.coachPlan;}}
   initial.routineRevision=Plan.REVISION;window.planLoadMessage='La pauta actualizada ya está disponible. Las sesiones anteriores siguen en Progreso.';

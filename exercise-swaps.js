@@ -55,7 +55,8 @@ const SWAP_EXERCISES = [
 const EXERCISE_CATALOG = new Map(
   [...LEGACY_SPLIT_ROUTINE.flatMap(day => day.exercises),
    ...LEGACY_LEG_RPE_ROUTINE.flatMap(day => day.exercises),
-   ...SWAP_EXERCISES, ...TRAINING_DAYS.flatMap(day => day.exercises)].map(ex => [ex.id, ex]),
+   ...SWAP_EXERCISES, ...DEFAULT_TRAINING_DAYS.flatMap(day => day.exercises),
+   ...TRAINING_DAYS.flatMap(day => day.exercises)].map(ex => [ex.id, ex]),
 );
 
 const SWAPS_BY_EXERCISE = {

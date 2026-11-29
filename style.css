@@ -215,3 +215,5 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 .rpe-guide-scale dd { margin: 0; font-size: 13px; }
 
 .target-tempo { display: block; margin-top: 3px; color: var(--gold); font: 600 9px / 1.25 var(--mono); }
+
+.coach-panel-link { display: inline-flex; align-items: center; text-decoration: none; }

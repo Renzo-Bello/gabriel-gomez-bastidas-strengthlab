@@ -44,12 +44,7 @@ function toast(message){$('toast').textContent=message;$('toast').hidden=false;c
 function recordedSessions(){return Object.values(state.sessions).filter(Plan.hasRecord).sort((a,b)=>a.date.localeCompare(b.date)||a.day-b.day);}
 function completedCount(s){return Object.values(s.entries).flat().filter(x=>x&&x.done).length;}
 function lastSession(ex){return recordedSessions().filter(s=>s.date<date&&s.entries[ex.id]?.some(x=>x?.done)).at(-1);}
-function rpeLabel(rir){
- if(!rir)return '—';
- if(rir==='F')return '10 · fallo';
- if(rir==='5+')return '≤5';
- return String(10-Number(rir));
-}
+const rpeLabel=ProgramConfig.rpe;
 function recordIntensity(rir){return rir?'RPE '+rpeLabel(rir):'';}
 function rpeOptions(value=''){
  return Plan.RIR.map(r=>`<option value="${r}" ${r===String(value)?'selected':''}>${rpeLabel(r)}</option>`).join('');
@@ -224,9 +219,13 @@ function drawChart(){
  }
 }
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+const publishedOverview=$('program-overview');
+if(PUBLISHED_PROGRAM_ID&&publishedOverview){
+ publishedOverview.textContent=TRAINING_DAYS.map((day,index)=>'Día '+(index+1)+' · '+day.name).join(' / ')+'. Las series se pautan con RPE.';
+}
 $('backup').onclick=()=>download(PROFILE.id+'-copia-'+today()+'.json',JSON.stringify(state,null,2),'application/json');
 $('export').onclick=()=>{const rows=[['Fecha','Día','Ejercicio','Serie','Bloque','Repeticiones objetivo','Kg','Reps realizadas','RPE pautado','RPE real','Completada']];for(const s of recordedSessions())for(const ex of routineFor(s).exercises)setsFor(ex).forEach((set,i)=>{const v=s.entries[ex.id]?.[i];if(v&&(v.kg!==''||v.reps!==''||(v.rir??'')!==''||v.done))rows.push([s.date,s.day+1,ex.name,i+1,set.type,set.reps,v.kg,v.reps,recordIntensity(ex.targetRir?.[i]),recordIntensity(v.rir),v.done?'Sí':'No']);});for(const s of recordedSessions())if(s.cardioRequired||s.cardioDone)rows.push([s.date,s.day+1,'Bicicleta estática','','Final',cardioMinutes(s)+' min','','','','',s.cardioDone?'Sí':s.cardioSkipped?'Omitida por molestias':'No']);if(rows.length===1){toast('Todavía no hay registros para descargar.');return;}download(PROFILE.id+'-historial.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');};
-function validateBackup(data){if(data?.coachPlan)Plan.upgrade(data.coachPlan);if(!PROFILE.acceptsAthlete(data?.athlete))throw Error('La copia no corresponde a '+PROFILE.name);validateBodyWeights(data.bodyWeights);if(data?.programStart&&!/^\d{4}-\d{2}-\d{2}$/.test(data.programStart))throw Error('Fecha de inicio inválida');if(!data||data.version!==1||!data.sessions||typeof data.sessions!=='object'||Array.isArray(data.sessions))throw Error('Formato incorrecto');const sessions=Object.entries(data.sessions);if(sessions.length>10000)throw Error('Copia demasiado grande');for(const [key,s]of sessions){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isInteger(s.day)||s.day<0||s.day>=Plan.routineForRevision(s.routineRevision).length||key!==sessionKey(s)||typeof s.finished!=='boolean'||!s.entries||Array.isArray(s.entries))throw Error('Sesión inválida');if(('cardioSkipped' in s&&typeof s.cardioSkipped!=='boolean'))throw Error('Estado de bicicleta inválido');if(('cardioDone' in s&&typeof s.cardioDone!=='boolean')||('cardioRequired' in s&&typeof s.cardioRequired!=='boolean'))throw Error('Bicicleta inválida');if(s.plan)window.Cloud.validateDay(s.plan);validateExerciseSwaps(s,baseRoutineFor(s));const allowed=routineFor(s).exercises;for(const [id,arr]of Object.entries(s.entries)){const ex=allowed.find(e=>e.id===id);if(!ex||!Array.isArray(arr)||arr.length>setsFor(ex).length)throw Error('Ejercicio inválido');for(const v of arr){if(v===null)continue;if(v?.rir!==undefined&&!Plan.RIR.includes(v.rir))throw Error('RIR inválido');if(!v||typeof v.done!=='boolean'||!['kg','reps'].every(k=>v[k]===''||(typeof v[k]==='number'&&Number.isFinite(v[k])&&v[k]>=0&&v[k]<=(k==='kg'?2000:1000)))||v.done&&v.kg==='')throw Error('Carga inválida');}}}}
+function validateBackup(data){if(data?.coachPlan&&Plan.belongsToProgram(data.coachPlan))Plan.upgrade(data.coachPlan);if(!PROFILE.acceptsAthlete(data?.athlete))throw Error('La copia no corresponde a '+PROFILE.name);validateBodyWeights(data.bodyWeights);if(data?.programStart&&!/^\d{4}-\d{2}-\d{2}$/.test(data.programStart))throw Error('Fecha de inicio inválida');if(!data||data.version!==1||!data.sessions||typeof data.sessions!=='object'||Array.isArray(data.sessions))throw Error('Formato incorrecto');const sessions=Object.entries(data.sessions);if(sessions.length>10000)throw Error('Copia demasiado grande');for(const [key,s]of sessions){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isInteger(s.day)||s.day<0||s.day>=Plan.routineForRevision(s.routineRevision).length||key!==sessionKey(s)||typeof s.finished!=='boolean'||!s.entries||Array.isArray(s.entries))throw Error('Sesión inválida');if(('cardioSkipped' in s&&typeof s.cardioSkipped!=='boolean'))throw Error('Estado de bicicleta inválido');if(('cardioDone' in s&&typeof s.cardioDone!=='boolean')||('cardioRequired' in s&&typeof s.cardioRequired!=='boolean'))throw Error('Bicicleta inválida');if(s.plan)window.Cloud.validateDay(s.plan);validateExerciseSwaps(s,baseRoutineFor(s));const allowed=routineFor(s).exercises;for(const [id,arr]of Object.entries(s.entries)){const ex=allowed.find(e=>e.id===id);if(!ex||!Array.isArray(arr)||arr.length>setsFor(ex).length)throw Error('Ejercicio inválido');for(const v of arr){if(v===null)continue;if(v?.rir!==undefined&&!Plan.RIR.includes(v.rir))throw Error('RIR inválido');if(!v||typeof v.done!=='boolean'||!['kg','reps'].every(k=>v[k]===''||(typeof v[k]==='number'&&Number.isFinite(v[k])&&v[k]>=0&&v[k]<=(k==='kg'?2000:1000)))||v.done&&v.kg==='')throw Error('Carga inválida');}}}}
 $('import').onchange=async event=>{
  const file=event.target.files[0];
  if(!file)return;
@@ -240,7 +239,7 @@ $('import').onchange=async event=>{
    sessions:{...state.sessions,...data.sessions},
    bodyWeights:{...state.bodyWeights,...data.bodyWeights},
    programStart:data.programStart||state.programStart,
-   coachPlan:data.coachPlan?Plan.upgrade(data.coachPlan):state.coachPlan,
+   coachPlan:data.coachPlan&&Plan.belongsToProgram(data.coachPlan)?Plan.upgrade(data.coachPlan):state.coachPlan,
   };
   if(!window.Cloud.save(next))throw Error('El navegador no pudo guardar la copia.');
   state=next;
