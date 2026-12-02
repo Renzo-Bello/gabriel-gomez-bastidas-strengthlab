@@ -5,11 +5,11 @@ Programa de cuatro días para Gabriel Gómez Bastidas, con hasta 60 minutos de p
 | Día | Enfoque | Primer básico |
 | --- | --- | --- |
 | 1 · Pierna Anterior | Cuádriceps, aductores, gemelos y abdominales | Sentadilla libre · 4 × 6 a RPE 7 · tempo 3-0-0 |
-| 2 · Pecho y espalda | Tres ejercicios de pecho y tres de espalda | Press banca con serie Bilbo |
+| 2 · Superior A | Pecho y espalda, con un ejercicio final de bíceps y otro de tríceps | Press banca con serie Bilbo |
 | 3 · Pierna Posterior | Isquiotibiales, glúteos, abductores y abdominales | Peso muerto rumano · 3 × 8 a RPE 10 |
-| 4 · Brazos | Hombros, bíceps, tríceps y abdominales | Press militar en máquina, seguido de vuelos laterales |
+| 4 · Superior B | Espalda, bíceps y tríceps, pecho y hombros | Jalón al pecho con agarre amplio |
 
-Pecho y espalda abre con una serie Bilbo a RPE 8 en press banca y dos back off de 8–12 repeticiones a RPE 7. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
+Superior A abre con una serie Bilbo a RPE 8 en press banca y dos back off de 8–12 repeticiones a RPE 7. Las cargas anteriores aparecen como referencia en las tarjetas de ejercicios. [Método Bilbo](https://bilboteam.com/que-es-el-metodo-bilbo/)
 
 ## Abrir en local
 
@@ -17,7 +17,7 @@ Desde la raíz, ejecuta `python3 -m http.server 8000` y abre `http://localhost:8
 
 ## Ajustar la pauta
 
-- `routine.js` define los días, ejercicios y bloques de la rutina.
+- `published-program.js` contiene la pauta activa. `routine.js` define la pauta base de respaldo.
 - «Editar pauta» permite cambiar series, repeticiones, intensidad y videos de los ejercicios existentes.
 - El registro de Gabriel Gómez Bastidas se guarda en el navegador y conserva la pauta de cada sesión registrada. En «Progreso» se pueden consultar las cargas del gimnasio, registrar el peso corporal y descargar una copia con ambos historiales. «Reporte» permite exportar el resumen semanal.
 

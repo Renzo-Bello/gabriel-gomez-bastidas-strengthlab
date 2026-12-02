@@ -1,6 +1,6 @@
 window.GABRIEL_PROGRAM = {
-  "id": "69cfc24f-7c29-4b93-8611-a5d6ecaee05a",
-  "publishedAt": "2026-11-29T17:41:56.954Z",
+  "id": "42cad67d-f9ab-4e87-bff0-6dcf23a5c356",
+  "publishedAt": "2026-12-02T16:26:26.000Z",
   "days": [
     {
       "name": "Pierna Anterior",
@@ -118,8 +118,8 @@ window.GABRIEL_PROGRAM = {
       ]
     },
     {
-      "name": "Pecho y espalda",
-      "subtitle": "Tres ejercicios de pecho y tres de espalda",
+      "name": "Superior A",
+      "subtitle": "Pecho y espalda primero. Termina con un ejercicio de bíceps y uno de tríceps.",
       "cardioMinutes": 20,
       "exercises": [
         {
@@ -149,48 +149,6 @@ window.GABRIEL_PROGRAM = {
           ]
         },
         {
-          "id": "peck",
-          "name": "Pec deck",
-          "image": "assets/guia-peck.jpg",
-          "video": "https://www.youtube.com/shorts/kCAHRMkdGHU",
-          "body": false,
-          "note": "Mantén la espalda apoyada en el respaldo y acerca los brazos con control.",
-          "intensity": "RPE",
-          "blocks": [
-            {
-              "type": "Accesorio",
-              "sets": 3,
-              "reps": "12"
-            }
-          ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
-          ]
-        },
-        {
-          "id": "press-pecho-maquina",
-          "name": "Press de pecho en máquina",
-          "image": "assets/guia-press-pecho-maquina.jpg",
-          "video": "https://www.youtube.com/shorts/8QkGkAEMMls",
-          "body": false,
-          "note": "Ajusta el asiento para que las manillas queden a la altura del pecho.",
-          "intensity": "RPE",
-          "blocks": [
-            {
-              "type": "Básico",
-              "sets": 3,
-              "reps": "10"
-            }
-          ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
-          ]
-        },
-        {
           "id": "remo-t",
           "name": "Remo T con pecho apoyado",
           "image": "assets/guia-remo-t.jpg",
@@ -212,6 +170,27 @@ window.GABRIEL_PROGRAM = {
           ]
         },
         {
+          "id": "peck",
+          "name": "Pec deck",
+          "image": "assets/guia-peck.jpg",
+          "video": "https://www.youtube.com/shorts/kCAHRMkdGHU",
+          "body": false,
+          "note": "Mantén la espalda apoyada en el respaldo y acerca los brazos con control.",
+          "intensity": "RPE",
+          "blocks": [
+            {
+              "type": "Accesorio",
+              "sets": 3,
+              "reps": "12"
+            }
+          ],
+          "targetRir": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
           "id": "jalon",
           "name": "Jalón al pecho con agarre amplio",
           "image": "assets/guia-jalon.jpg",
@@ -222,23 +201,42 @@ window.GABRIEL_PROGRAM = {
           "blocks": [
             {
               "type": "Básico",
-              "sets": 3,
+              "sets": 2,
               "reps": "10"
             }
           ],
           "targetRir": [
             "0",
+            "0"
+          ]
+        },
+        {
+          "id": "curl-polea",
+          "name": "Curl de bíceps en polea",
+          "image": "assets/guia-curl-polea.jpg",
+          "video": "https://www.youtube.com/watch?v=SoWexRDQiA8",
+          "body": false,
+          "note": "Mantén los codos cerca del torso y controla la bajada.",
+          "intensity": "RPE",
+          "blocks": [
+            {
+              "type": "Accesorio",
+              "sets": 2,
+              "reps": "12"
+            }
+          ],
+          "targetRir": [
             "0",
             "0"
           ]
         },
         {
-          "id": "remo-unilateral-maquina",
-          "name": "Remo unilateral en máquina",
-          "image": "assets/guia-remo-unilateral-maquina.jpg",
-          "video": "https://www.youtube.com/shorts/aQDXGq-bA5k",
+          "id": "triceps-barra-amplia",
+          "name": "Extensión de tríceps en polea con barra amplia",
+          "image": "assets/guia-triceps-barra-amplia.jpg",
+          "video": "https://www.youtube.com/watch?v=iSpkJcw7BO8",
           "body": false,
-          "note": "Completa las repeticiones por lado y registra la carga de cada brazo. Evita girar el torso.",
+          "note": "Usa una barra recta larga y un agarre cómodo, alrededor del ancho de los hombros. Mantén los codos estables.",
           "intensity": "RPE",
           "blocks": [
             {
@@ -365,23 +363,23 @@ window.GABRIEL_PROGRAM = {
       ]
     },
     {
-      "name": "Brazos",
-      "subtitle": "Hombros, bíceps, tríceps y abdominales",
+      "name": "Superior B",
+      "subtitle": "Dorsales y espalda media, luego bíceps y tríceps. Sigue con pecho y termina con hombros.",
       "cardioMinutes": 20,
       "exercises": [
         {
-          "id": "press-militar-maquina",
-          "name": "Press militar en máquina",
-          "image": "assets/guia-press-militar-maquina.jpg",
-          "video": "https://www.youtube.com/shorts/HkIiSCQSb4k",
+          "id": "jalon",
+          "name": "Jalón al pecho con agarre amplio",
+          "image": "assets/guia-jalon.jpg",
+          "video": "https://www.youtube.com/shorts/02Qci1-0Aao",
           "body": false,
-          "note": "Ajusta el asiento para partir con las manillas cerca de los hombros. Mantén los pies firmes y la espalda apoyada al empujar.",
+          "note": "Baja la barra hacia la parte alta del pecho con el torso estable.",
           "intensity": "RPE",
           "blocks": [
             {
               "type": "Básico",
               "sets": 3,
-              "reps": "8"
+              "reps": "10"
             }
           ],
           "targetRir": [
@@ -391,18 +389,18 @@ window.GABRIEL_PROGRAM = {
           ]
         },
         {
-          "id": "vuelos-laterales",
-          "name": "Vuelos laterales con mancuernas",
-          "image": "assets/guia-vuelos-laterales.jpg",
-          "video": "https://www.youtube.com/watch?v=TM6se0vr1VA",
+          "id": "remo-unilateral-maquina",
+          "name": "Remo unilateral en máquina",
+          "image": "assets/guia-remo-unilateral-maquina.jpg",
+          "video": "https://www.youtube.com/shorts/aQDXGq-bA5k",
           "body": false,
-          "note": "Eleva los brazos hasta la altura de los hombros con los codos levemente flexionados. Baja con control y registra los kg por mancuerna.",
+          "note": "Completa las repeticiones por lado y registra la carga de cada brazo. Evita girar el torso.",
           "intensity": "RPE",
           "blocks": [
             {
               "type": "Accesorio",
               "sets": 2,
-              "reps": "12–15"
+              "reps": "12"
             }
           ],
           "targetRir": [
@@ -432,48 +430,6 @@ window.GABRIEL_PROGRAM = {
           ]
         },
         {
-          "id": "triceps-barra-amplia",
-          "name": "Extensión de tríceps en polea con barra amplia",
-          "image": "assets/guia-triceps-barra-amplia.jpg",
-          "video": "https://www.youtube.com/watch?v=iSpkJcw7BO8",
-          "body": false,
-          "note": "Usa una barra recta larga y un agarre cómodo, alrededor del ancho de los hombros. Mantén los codos estables.",
-          "intensity": "RPE",
-          "blocks": [
-            {
-              "type": "Accesorio",
-              "sets": 3,
-              "reps": "12"
-            }
-          ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
-          ]
-        },
-        {
-          "id": "curl-polea",
-          "name": "Curl de bíceps en polea",
-          "image": "assets/guia-curl-polea.jpg",
-          "video": "https://www.youtube.com/watch?v=SoWexRDQiA8",
-          "body": false,
-          "note": "Mantén los codos cerca del torso y controla la bajada.",
-          "intensity": "RPE",
-          "blocks": [
-            {
-              "type": "Accesorio",
-              "sets": 3,
-              "reps": "12"
-            }
-          ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
-          ]
-        },
-        {
           "id": "press-frances-z",
           "name": "Press francés tumbado con barra Z",
           "image": "assets/guia-press-frances-z.jpg",
@@ -494,22 +450,62 @@ window.GABRIEL_PROGRAM = {
           ]
         },
         {
-          "id": "rodillas-fondera",
-          "name": "Elevación de rodillas en fondera",
-          "image": "assets/guia-rodillas-fondera.jpg",
-          "video": "https://www.youtube.com/shorts/3YOazoxQqYs",
-          "body": true,
-          "note": "Apoya los antebrazos y eleva las rodillas sin balancearte. Acerca la pelvis a las costillas al final.",
+          "id": "press-pecho-maquina",
+          "name": "Press de pecho en máquina",
+          "image": "assets/guia-press-pecho-maquina.jpg",
+          "video": "https://www.youtube.com/shorts/8QkGkAEMMls",
+          "body": false,
+          "note": "Ajusta el asiento para que las manillas queden a la altura del pecho.",
           "intensity": "RPE",
           "blocks": [
             {
-              "type": "Abdominales",
+              "type": "Básico",
               "sets": 3,
-              "reps": "10–15"
+              "reps": "10"
             }
           ],
           "targetRir": [
             "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "press-militar-maquina",
+          "name": "Press militar en máquina",
+          "image": "assets/guia-press-militar-maquina.jpg",
+          "video": "https://www.youtube.com/shorts/HkIiSCQSb4k",
+          "body": false,
+          "note": "Ajusta el asiento para partir con las manillas cerca de los hombros. Mantén los pies firmes y la espalda apoyada al empujar.",
+          "intensity": "RPE",
+          "blocks": [
+            {
+              "type": "Básico",
+              "sets": 2,
+              "reps": "8"
+            }
+          ],
+          "targetRir": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "vuelos-laterales",
+          "name": "Vuelos laterales con mancuernas",
+          "image": "assets/guia-vuelos-laterales.jpg",
+          "video": "https://www.youtube.com/watch?v=TM6se0vr1VA",
+          "body": false,
+          "note": "Eleva los brazos hasta la altura de los hombros con los codos levemente flexionados. Baja con control y registra los kg por mancuerna.",
+          "intensity": "RPE",
+          "blocks": [
+            {
+              "type": "Accesorio",
+              "sets": 2,
+              "reps": "12–15"
+            }
+          ],
+          "targetRir": [
             "0",
             "0"
           ]
